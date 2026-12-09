@@ -1,5 +1,5 @@
 // Jikmis Cafe service worker: opens offline, always fetches fresh recipes.
-const CACHE = "jikmis-v1";
+const CACHE = "jikmis-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

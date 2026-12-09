@@ -40,6 +40,7 @@ function clean(body) {
     .filter((x) => x.name);
   const steps = (Array.isArray(body.steps) ? body.steps : []).slice(0, 40).map((x) => str(x, 400)).filter(Boolean);
   return {
+    description: str(body.description, 300),
     serving: str(body.serving, 60),
     prep: str(body.prep, 60),
     ingredients,
@@ -50,11 +51,7 @@ function clean(body) {
   };
 }
 
-const publicView = (r) => ({
-  serving: r.serving || "",
-  prep: r.prep || "",
-  ingredients: (r.ingredients || []).map((x) => ({ name: x.name })),
-});
+const publicView = (r) => ({ description: r.description || "" }); // visitors never get the recipe itself
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
