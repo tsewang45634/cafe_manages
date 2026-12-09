@@ -41,6 +41,7 @@ function clean(body) {
   const steps = (Array.isArray(body.steps) ? body.steps : []).slice(0, 40).map((x) => str(x, 400)).filter(Boolean);
   return {
     description: str(body.description, 300),
+    temp: ["hot", "cold"].includes(body.temp) ? body.temp : "",
     serving: str(body.serving, 60),
     prep: str(body.prep, 60),
     ingredients,

@@ -127,6 +127,7 @@ details ol,details ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size
 .edbox{background:var(--panel);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100svh - 32px);overflow-y:auto;padding:24px}
 .edbox header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
 .edbox label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.edbox select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .edbox input,.edbox textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .edbox textarea{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
@@ -185,11 +186,39 @@ nav:not(.tabbar) .wrap{flex-wrap:nowrap}
 .edact .btn{flex:1 1 0;justify-content:center}
 #edmsg{flex-basis:100%;margin:0}
 #toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+body .obar{bottom:calc(76px + env(safe-area-inset-bottom));border-radius:16px}
+body .obar .btn{padding:0 12px}
+body.ordering{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body.ordering #toast{bottom:calc(140px + env(safe-area-inset-bottom))}
 }
 @media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
 @keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.edbox{animation:none}}
 @media(display-mode:standalone){.inst{display:none!important}}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+.temp{font:600 12px Inter,sans-serif;padding:3px 10px;border-radius:999px}
+.temp.cold{background:#d8ebf5;color:#1d4e6b}
+.temp.hot{background:#f8dccb;color:#8a3a12}
+.pbtn{flex:1 1 auto;width:auto!important;min-height:38px;border-style:dashed}
+.step{display:inline-flex;align-items:center;gap:6px;background:var(--ivy2);color:#fff;border-radius:999px;padding:3px}
+.step b{min-width:22px;text-align:center}
+.sm{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:20px;cursor:pointer}
+.obar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:14;display:flex;align-items:center;gap:10px;background:#10261c;color:#f7f1e5;padding:10px 10px 10px 18px;border-radius:999px;box-shadow:0 8px 24px #0004;width:min(560px,calc(100% - 24px))}
+.obar span{flex:1;font-weight:600;font-size:15px}
+.obar .btn{min-height:40px;padding:0 16px;font-size:15px}
+.obar .ghost{color:#f7f1e5}
+body.ordering{padding-bottom:84px}
+.olist{list-style:none;padding:0;margin:0}
+.ocup{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--bg)}
+.ocup.done{opacity:.5}
+.ocup.done .oname{text-decoration:line-through}
+.edbox .ohead{display:flex;align-items:center;gap:10px;cursor:pointer;margin:0}
+.ohead input{width:22px;height:22px;accent-color:var(--ivy2);flex:none}
+.onum{width:30px;height:30px;border-radius:50%;background:var(--ivy2);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.oname{flex:1;font:700 18px Fraunces,serif}
+.oing{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.osteps{margin:6px 0 0;padding-left:22px;font-size:15px}
+.osep{margin:18px 0 4px;font-weight:700;color:#8a3a12}
 [hidden]{display:none!important}
 @media(max-width:900px){.favs{grid-template-columns:minmax(0,1fr)}.fav{flex-direction:row}.fav .art{height:auto;width:40%;min-height:180px}.fav .art svg{height:160px}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero .top,.about{grid-template-columns:minmax(0,1fr)}}
@@ -289,6 +318,7 @@ nav:not(.tabbar) .wrap{flex-wrap:nowrap}
   <form class="edbox" id="edf">
     <header><div><h3 id="edt">Recipe</h3><span class="tag" id="eds"></span></div><button type="button" class="x" id="edx" aria-label="Close">×</button></header>
     <label for="f-desc">Description for visitors</label><textarea id="f-desc" style="min-height:70px" maxlength="300" placeholder="A short, friendly line about the drink. No amounts."></textarea><p class="hint">Visitors see only this line. Leave it empty to use the standard description.</p>
+    <label for="f-temp">Served</label><select id="f-temp"><option value="">Automatic</option><option value="cold">Cold</option><option value="hot">Hot</option></select>
     <div class="two"><div><label for="f-serving">Serving size</label><input id="f-serving" placeholder="e.g. 350 ml glass"></div><div><label for="f-prep">Prep time</label><input id="f-prep" placeholder="e.g. 4 minutes"></div></div>
     <label>Ingredients</label><div id="ingrows"></div><button type="button" class="ebtn" id="addrow">Add ingredient</button>
     <label for="f-steps">Steps</label><textarea id="f-steps" placeholder="One step per line"></textarea><p class="hint">Write one step per line. They are numbered for you.</p>
@@ -309,6 +339,15 @@ nav:not(.tabbar) .wrap{flex-wrap:nowrap}
     <header><div><h3 id="svt">Recipe</h3><span class="tag" id="svs"></span></div><button type="button" class="x" id="svx" aria-label="Close">×</button></header>
     <div id="svb"></div>
     <div class="edact"><button type="button" class="btn ghost" id="svc">Close</button><button type="button" class="btn" id="sve">Edit recipe</button></div>
+  </div>
+</div>
+<div class="obar" id="obar" hidden><span id="ocount"></span><button type="button" class="btn ghost" id="oclear">Clear</button><button type="button" class="btn" id="omake">Make order</button></div>
+<div class="ov" id="os" hidden role="dialog" aria-modal="true" aria-labelledby="ost">
+  <div class="edbox">
+    <header><div><h3 id="ost">Make order</h3><span class="tag" id="oss"></span></div><button type="button" class="x" id="osx" aria-label="Close">×</button></header>
+    <p class="hint" style="margin:0 0 8px">Cold drinks first, hot drinks last, so the hot ones are still hot when you serve. Tick each cup when it's done.</p>
+    <ol class="olist" id="olist"></ol>
+    <div class="edact"><button type="button" class="btn ghost" id="osc">Close</button><button type="button" class="btn" id="osdone">Order done</button></div>
   </div>
 </div>
 <div id="toast" role="status" hidden></div>
@@ -452,19 +491,23 @@ const RK=d=>d.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const REC={};let PW='',staff=false;
 const api=async(url,opt={})=>{const r=await fetch(url,{...opt,headers:{'content-type':'application/json',...(PW?{'x-admin-password':PW}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||('HTTP '+r.status)),{status:r.status});return j};
 const filled=r=>r&&(r.serving||r.prep||(r.ingredients||[]).length||(r.steps||[]).length||r.notes);
+const tempOf=d=>{const r=REC[RK(d)];return (r&&r.temp)||(d.v.hot?'hot':'cold')};
+const tempTag=d=>tempOf(d)==='hot'?'<span class="temp hot">Hot</span>':'<span class="temp cold">Cold</span>';
+const ORD={};let ordSeq=[];
 const cardBody=(d,i)=>{const r=REC[RK(d)]||{};
   const top=`<div class="row"><h3>${esc(d.n)}</h3><span class="price">${rs(d.p)}</span></div><span class="tag">${esc(d.cat)}</span><p class="rdesc">${esc(descOf(d))}</p>`;
   if(!staff)return top;
   return top+`<div class="meta"><span class="${r.serving?'':'todo'}">${r.serving?esc(r.serving):'Serving size to add'}</span><span class="${r.prep?'':'todo'}">${r.prep?esc(r.prep):'Prep time to add'}</span></div>
+  <div class="pick">${tempTag(d)}${ORD[i]?`<span class="step"><button class="sm" data-m="${i}" aria-label="One less">−</button><b>${ORD[i]}</b><button class="sm" data-p="${i}" aria-label="One more">+</button></span>`:`<button class="ebtn pbtn" data-p="${i}">Add to order</button>`}</div>
   <div class="row btns">${filled(r)?`<button class="ebtn sbtn" data-s="${i}">Show recipe</button>`:''}<button class="ebtn" data-e="${i}">${filled(r)?'Edit':'Add recipe'}</button></div>${r.by?`<span class="tag">by ${esc(r.by)}</span>`:''}`};
 grid.innerHTML=D.map((d,i)=>`<article class="rc" data-i="${i}" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b" id="cb${i}">${cardBody(d,i)}</div></article>`).join('');
 const redraw=()=>{renderFavs();renderBoard();D.forEach((d,i)=>{document.getElementById('cb'+i).innerHTML=cardBody(d,i)});
-  document.getElementById('done').textContent=staff?D.filter(d=>filled(REC[RK(d)])).length+' of '+D.length+' recipes written':D.length+' drinks'};
+  ordUpdate();document.getElementById('done').textContent=staff?D.filter(d=>filled(REC[RK(d)])).length+' of '+D.length+' recipes written':D.length+' drinks'};
 /* editor */
 const ed=document.getElementById('ed'),rows=document.getElementById('ingrows');let cur=-1;
 const rowHtml=(x={})=>`<div class="irow"><input aria-label="Ingredient" placeholder="Ingredient" value="${esc(x.name||'')}"><input aria-label="Amount" placeholder="Amount" value="${esc(x.amount||'')}"><input aria-label="Unit" placeholder="Unit" value="${esc(x.unit||'')}"><button type="button" class="x" aria-label="Remove ingredient">×</button></div>`;
 const openEd=i=>{cur=i;const d=D[i],r=REC[RK(d)]||{};document.getElementById('edt').textContent=d.n;document.getElementById('eds').textContent=d.cat+' · '+rs(d.p);
-  document.getElementById('f-desc').value=r.description||'';document.getElementById('f-serving').value=r.serving||'';document.getElementById('f-prep').value=r.prep||'';
+  document.getElementById('f-desc').value=r.description||'';document.getElementById('f-temp').value=r.temp||'';document.getElementById('f-serving').value=r.serving||'';document.getElementById('f-prep').value=r.prep||'';
   rows.innerHTML=((r.ingredients||[]).length?r.ingredients:[{},{},{}]).map(rowHtml).join('');
   document.getElementById('f-steps').value=(r.steps||[]).join('\n');document.getElementById('f-notes').value=r.notes||'';
   document.getElementById('f-by').value=r.by||(()=>{try{return localStorage.getItem('jikmis-by')||''}catch(e){return ''}})();
@@ -483,14 +526,42 @@ document.getElementById('svx').addEventListener('click',closeSv);document.getEle
 sv.addEventListener('click',e=>{if(e.target===sv)closeSv()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sv.hidden)closeSv()});
 document.getElementById('sve').addEventListener('click',()=>{closeSv();openEd(svi)});
-grid.addEventListener('click',e=>{const s2=e.target.closest('.sbtn');if(s2)return showRec(+s2.dataset.s);const b=e.target.closest('.ebtn');if(b)openEd(+b.dataset.e)});
+const ob=document.getElementById('obar'),os=document.getElementById('os');
+const ordTotal=()=>Object.values(ORD).reduce((a,b)=>a+b,0);
+const ordUpdate=()=>{const n=ordTotal();ob.hidden=!staff||!n;const cups=Object.entries(ORD);const hot=cups.reduce((a,[i,q])=>a+(tempOf(D[i])==='hot'?q:0),0);
+  document.getElementById('ocount').textContent=n+(n===1?' drink':' drinks')+' · '+(n-hot)+' cold, '+hot+' hot';document.body.classList.toggle('ordering',!ob.hidden)};
+const ordSet=(i,q)=>{if(q>0){ORD[i]=q;if(!ordSeq.includes(i))ordSeq.push(i)}else{delete ORD[i];ordSeq=ordSeq.filter(x=>x!==i)}document.getElementById('cb'+i).innerHTML=cardBody(D[i],i);ordUpdate()};
+const makeList=()=>{const cups=[];ordSeq.forEach(i=>{for(let k=0;k<ORD[i];k++)cups.push(i)});
+  const cold=cups.filter(i=>tempOf(D[i])!=='hot'),hot=cups.filter(i=>tempOf(D[i])==='hot');
+  /* within cold: blended/iced first is fine; keep pick order. Hot last. */
+  return [...cold,...hot]};
+const openOrder=()=>{const list=makeList();let n=0,sawHot=false;
+  document.getElementById('oss').textContent=list.length+(list.length===1?' cup':' cups');
+  document.getElementById('olist').innerHTML=list.map(i=>{const d=D[i],r=REC[RK(d)]||{},h=tempOf(d)==='hot';n++;
+    const sep=h&&!sawHot?(sawHot=true,'<li class="osep">Now the hot drinks</li>'):'';
+    const ing=(r.ingredients||[]).filter(x=>x.name),st=(r.steps||[]).filter(Boolean);
+    return sep+`<li class="ocup"><label class="ohead"><input type="checkbox" aria-label="Done"><span class="onum">${n}</span><span class="oname">${esc(d.n)}</span>${tempTag(d)}</label>
+      ${ing.length?`<p class="oing">${ing.map(x=>esc([x.amount,x.unit].filter(Boolean).join(' ')+(x.amount||x.unit?' ':'')+x.name)).join(' · ')}</p>`:''}
+      ${st.length?`<ol class="osteps">${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="muted">No steps saved for this drink yet.</p>'}</li>`}).join('');
+  os.hidden=false;document.body.style.overflow='hidden'};
+const closeOs=()=>{os.hidden=true;document.body.style.overflow=''};
+document.getElementById('omake').addEventListener('click',openOrder);
+document.getElementById('osx').addEventListener('click',closeOs);document.getElementById('osc').addEventListener('click',closeOs);
+os.addEventListener('click',e=>{if(e.target===os)closeOs()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!os.hidden)closeOs()});
+document.getElementById('olist').addEventListener('change',e=>{const li=e.target.closest('.ocup');if(li)li.classList.toggle('done',e.target.checked)});
+const ordClear=()=>{ordSeq.slice().forEach(i=>ordSet(i,0))};
+document.getElementById('oclear').addEventListener('click',ordClear);
+document.getElementById('osdone').addEventListener('click',()=>{closeOs();ordClear();toast('Order finished.')});
+grid.addEventListener('click',e=>{const pp=e.target.closest('[data-p]');if(pp){const i=+pp.dataset.p;return ordSet(i,(ORD[i]||0)+1)}const mm=e.target.closest('[data-m]');if(mm){const i=+mm.dataset.m;return ordSet(i,(ORD[i]||0)-1)}
+  const s2=e.target.closest('.sbtn');if(s2)return showRec(+s2.dataset.s);const b=e.target.closest('.ebtn');if(b)openEd(+b.dataset.e)});
 document.getElementById('addrow').addEventListener('click',()=>{rows.insertAdjacentHTML('beforeend',rowHtml());rows.lastElementChild.querySelector('input').focus()});
 rows.addEventListener('click',e=>{if(e.target.classList.contains('x'))e.target.parentElement.remove()});
 document.getElementById('edx').addEventListener('click',closeEd);document.getElementById('edc').addEventListener('click',closeEd);
 ed.addEventListener('click',e=>{if(e.target===ed)closeEd()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ed.hidden)closeEd()});
 document.getElementById('edf').addEventListener('submit',async e=>{e.preventDefault();const d=D[cur],k=RK(d);
-  const r={description:document.getElementById('f-desc').value.trim(),serving:document.getElementById('f-serving').value.trim(),prep:document.getElementById('f-prep').value.trim(),
+  const r={description:document.getElementById('f-desc').value.trim(),temp:document.getElementById('f-temp').value,serving:document.getElementById('f-serving').value.trim(),prep:document.getElementById('f-prep').value.trim(),
     ingredients:[...rows.children].map(rw=>{const [a,b,c]=rw.querySelectorAll('input');return{name:a.value.trim(),amount:b.value.trim(),unit:c.value.trim()}}).filter(x=>x.name),
     steps:document.getElementById('f-steps').value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean),
     notes:document.getElementById('f-notes').value.trim(),by:document.getElementById('f-by').value.trim(),updated:new Date().toLocaleString()};
@@ -502,7 +573,7 @@ const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.hi
 document.getElementById('copyall').addEventListener('click',async()=>{const txt=D.map(d=>{const r=REC[RK(d)]||{};return [d.n+' ('+d.cat+', '+rs(d.p)+')','Description: '+descOf(d),'Serving: '+(r.serving||'-'),'Prep time: '+(r.prep||'-'),'Ingredients:',...(r.ingredients||[]).map(x=>'- '+[x.amount,x.unit,x.name].filter(Boolean).join(' ')),'Steps:',...(r.steps||[]).map((x,i)=>(i+1)+'. '+x),r.notes?'Notes: '+r.notes:''].filter(Boolean).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(txt);toast('All recipes copied.')}catch(e){toast('Copy did not work in this browser.')}});
 redraw();
-const setStaff=on=>{staff=on;document.querySelectorAll('.staff').forEach(e=>e.hidden=!on);const b=document.getElementById('signin');b.textContent=on?'Sign out':'Staff sign in';document.getElementById('savemode').textContent=on?'Signed in as staff. Edits go live for everyone.':'';redraw()};
+const setStaff=on=>{if(!on)ordClear();staff=on;document.querySelectorAll('.staff').forEach(e=>e.hidden=!on);const b=document.getElementById('signin');b.textContent=on?'Sign out':'Staff sign in';document.getElementById('savemode').textContent=on?'Signed in as staff. Edits go live for everyone.':'';redraw()};
 const load=async()=>{try{const j=await api('/api/recipes'+(staff?'?full=1':''));for(const k in REC)delete REC[k];Object.assign(REC,j.recipes||{});redraw();return true}catch(e){if(e.status===401&&staff){PW='';try{sessionStorage.removeItem('jikmis-pw')}catch(_){}setStaff(false);return load()}document.getElementById('savemode').textContent='Could not load recipes right now.';return false}};
 const lg=document.getElementById('lg');
 const closeLg=()=>{lg.hidden=true;document.body.style.overflow=''};
