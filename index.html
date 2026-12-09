@@ -243,6 +243,18 @@ body.ordering{padding-bottom:84px}
 .cing{display:flex;flex-wrap:wrap;gap:4px}
 .cing span{font-size:13px;background:color-mix(in srgb,var(--ic) 35%,var(--panel));border-radius:8px;padding:2px 8px}
 .cing b{font-weight:700}
+.dishf{border:1.5px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:0 0 6px}
+.dishf legend{font:700 15px Inter,sans-serif;padding:0 6px}
+.lookrow{display:flex;gap:12px;align-items:center}
+.lprev{flex:none;width:76px;height:104px;background:color-mix(in srgb,var(--line) 40%,transparent);border-radius:12px;display:grid;place-items:center}
+.lprev svg{width:64px;height:92px}
+.lctl{flex:1;display:grid;gap:8px}
+.lline{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.edbox label.inl{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500}
+.inl input[type=color]{width:44px;height:36px;padding:2px;border-radius:8px}
+.inl input[type=checkbox]{width:20px;height:20px;accent-color:var(--ivy2)}
+.lctl select{min-height:40px}
+.btn.danger{border-color:#b3412a;color:#b3412a}
 [hidden]{display:none!important}
 @media(max-width:900px){.favs{grid-template-columns:minmax(0,1fr)}.fav{flex-direction:row}.fav .art{height:auto;width:40%;min-height:180px}.fav .art svg{height:160px}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero .top,.about{grid-template-columns:minmax(0,1fr)}}
@@ -290,7 +302,7 @@ body.ordering{padding-bottom:84px}
 
   <section class="band menu" id="menu">
     <div class="wrap">
-      <div class="sec-h"><h2>Drink menu</h2><p>26 drinks in 7 groups. All prices in Nepali rupees.</p></div>
+      <div class="sec-h"><h2>Drink menu</h2><p id="mcount">26 drinks in 7 groups. All prices in Nepali rupees.</p></div>
       <div class="board" id="board"></div>
     </div>
   </section>
@@ -302,7 +314,7 @@ body.ordering{padding-bottom:84px}
         <h2>A small cafe with a long drinks list</h2>
         <p>We started Jikmis Cafe to serve the drinks we wanted to drink ourselves: a proper espresso, iced lattes with real caramel, matcha whisked fresh, and fruit smoothies and lemonades made to order.</p>
         <p>Every recipe is written down and made the same way each time, so your favourite tastes the same on every visit.</p>
-        <div class="facts"><div><b>26</b>drinks</div><div><b>7</b>groups</div><div><b>Rs 180</b>to start</div></div>
+        <div class="facts"><div><b id="fcount">26</b>drinks</div><div><b id="gcount">7</b>groups</div><div><b id="fmin">Rs 180</b>to start</div></div>
       </div>
     </div>
   </section>
@@ -315,7 +327,7 @@ body.ordering{padding-bottom:84px}
   </section>
   <section class="band">
     <div class="wrap">
-      <div class="rtools"><div><b id="done"></b><div id="savemode">Loading saved recipes…</div></div><div class="acts"><button class="btn ghost staff" id="copyall" type="button" hidden>Copy all recipes</button><button class="btn ghost" id="signin" type="button">Staff sign in</button></div></div>
+      <div class="rtools"><div><b id="done"></b><div id="savemode">Loading saved recipes…</div></div><div class="acts"><button class="btn staff" id="adddish" type="button" hidden>+ Add dish</button><button class="btn ghost staff" id="copyall" type="button" hidden>Copy all recipes</button><button class="btn ghost" id="signin" type="button">Staff sign in</button></div></div>
       <input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks" enterkeyhint="search">
       <div class="tools" id="tools"></div>
       <div class="grid" id="rgrid"></div>
@@ -341,6 +353,16 @@ body.ordering{padding-bottom:84px}
 <div class="ov" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edt">
   <form class="edbox" id="edf">
     <header><div><h3 id="edt">Recipe</h3><span class="tag" id="eds"></span></div><button type="button" class="x" id="edx" aria-label="Close">×</button></header>
+    <fieldset class="dishf"><legend>Dish</legend>
+      <label for="f-name">Name</label><input id="f-name" maxlength="60" required placeholder="e.g. Rose Milk Tea">
+      <div class="two"><div><label for="f-cat">Category</label><input id="f-cat" list="catlist" maxlength="40" required placeholder="Pick or type a new one"><datalist id="catlist"></datalist></div>
+      <div><label for="f-price">Price (Rs)</label><input id="f-price" type="number" inputmode="numeric" min="0" max="100000" step="5" required placeholder="e.g. 250"></div></div>
+      <div id="lookf"><label>Look of the drink</label><div class="lookrow"><div class="lprev" id="lprev"></div><div class="lctl">
+        <select id="f-glass" aria-label="Glass"><option value="tall">Tall glass</option><option value="jar">Jar</option><option value="mug">Mug</option><option value="cup">Cup and saucer</option></select>
+        <div class="lline"><label class="inl"><input type="color" id="f-color" value="#c49a6c"> Colour</label><select id="f-top" aria-label="Topping"><option value="">No topping</option><option value="foam">Foam</option><option value="whip">Whipped cream</option><option value="cloud">Coconut cloud</option></select></div>
+        <div class="lline"><label class="inl"><input type="checkbox" id="f-ice"> Ice</label><label class="inl"><input type="checkbox" id="f-straw"> Straw</label></div>
+      </div></div></div>
+    </fieldset>
     <label for="f-desc">Description for visitors</label><textarea id="f-desc" style="min-height:70px" maxlength="300" placeholder="A short, friendly line about the drink. No amounts."></textarea><p class="hint">Visitors see only this line. Leave it empty to use the standard description.</p>
     <label for="f-temp">Served</label><select id="f-temp"><option value="">Automatic</option><option value="cold">Cold</option><option value="hot">Hot</option></select>
     <div class="two"><div><label for="f-serving">Serving size</label><input id="f-serving" placeholder="e.g. 350 ml glass"></div><div><label for="f-prep">Prep time</label><input id="f-prep" placeholder="e.g. 4 minutes"></div></div>
@@ -348,7 +370,7 @@ body.ordering{padding-bottom:84px}
     <label for="f-steps">Steps</label><textarea id="f-steps" placeholder="One step per line"></textarea><p class="hint">Write one step per line. They are numbered for you.</p>
     <label for="f-notes">Notes</label><textarea id="f-notes" style="min-height:70px" placeholder="Garnish, swaps, tips"></textarea>
     <label for="f-by">Written by</label><input id="f-by" placeholder="Your name">
-    <div class="edact"><span id="edmsg" role="status"></span><button type="button" class="btn ghost" id="edc">Cancel</button><button type="submit" class="btn">Save recipe</button></div>
+    <div class="edact"><span id="edmsg" role="status"></span><button type="button" class="btn ghost danger" id="edrm">Remove dish</button><button type="button" class="btn ghost" id="edc">Cancel</button><button type="submit" class="btn">Save</button></div>
   </form>
 </div>
 <div class="ov" id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgt">
@@ -378,7 +400,8 @@ body.ordering{padding-bottom:84px}
 <script>
 {
 const C={coffee:'#6b4226',latte:'#c49a6c',milk:'#efe4d0',mocha:'#5a3420',caramel:'#c8873a',orange:'#e88a2a',hazel:'#a0703f',straw:'#e05a6c',blue:'#5b5fa8',mango:'#f2b233',peach:'#f3a07a',apple:'#c5c24a',lemon:'#f2d44a',honey:'#e0a730',matcha:'#7fae4f',cocoa:'#efe7da',tea:'#c97a32'};
-const D=[
+const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const BASE=[
 ['Coffee','Americano',180,{g:'mug',l:[C.coffee],hot:1}],
 ['Coffee','Cafe Latte',200,{g:'mug',l:[C.latte],top:'foam',hot:1}],
 ['Coffee','Ice Latte',280,{g:'tall',l:[C.milk,C.latte,C.coffee],ice:1,straw:1}],
@@ -405,7 +428,8 @@ const D=[
 ['Coconut','Cloud Coffee',350,{g:'tall',l:[C.coffee],top:'cloud',ice:1,c:C.coffee}],
 ['Coconut','Cloud Matcha',350,{g:'tall',l:[C.matcha],top:'cloud',ice:1}],
 ['Coconut','Cloud Strawberry',320,{g:'tall',l:[C.straw],top:'cloud',ice:1}]
-].map(([cat,n,p,v])=>({cat,n,p,v,c:v.c||v.l[v.l.length-1]}));
+].map(([cat,n,p,v])=>({id:slug(n),cat,n,p,v,c:v.c||v.l[v.l.length-1]}));
+let D=BASE.slice();
 const DESC={
 'Americano':'Espresso topped with hot water for a clean, bold cup.',
 'Cafe Latte':'Smooth espresso with steamed milk and a light layer of foam.',
@@ -434,7 +458,7 @@ const DESC={
 'Cloud Matcha':'Iced matcha under a soft coconut cream cloud.',
 'Cloud Strawberry':'Strawberry drink topped with a light coconut cream cloud.'};
 const SHORT={Smoothie:'Smoothie',['Ice Tea']:'Ice Tea',Lemonade:'Lemonade'};
-const CATS=[...new Set(D.map(d=>d.cat))];
+let CATS=[...new Set(D.map(d=>d.cat))];
 let uid=0;
 const rs=n=>'Rs '+n;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -468,9 +492,11 @@ function cup(v){
 const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 
 /* favourites */
-const favs=['Cloud Coffee','Mango Matcha','Caramel Ice Latte'].map(n=>D.find(d=>d.n===n));
+const FAVIDS=['cloud-coffee','mango-matcha','caramel-ice-latte'];
+const favs=FAVIDS.map(id=>BASE.find(d=>d.id===id));
+const favNow=()=>FAVIDS.map(id=>D.find(d=>d.id===id)).filter(Boolean);
 const descOf=d=>{const r=REC[RK(d)];return (r&&r.description)||DESC[d.n]||''};
-const renderFavs=()=>document.getElementById('favlist').innerHTML=favs.map(d=>`<article class="fav" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b"><div class="row"><h3>${esc(d.n)}</h3><span class="price">${rs(d.p)}</span></div><p class="muted">${esc(descOf(d))}</p><span class="tag">${esc(d.cat)}</span></div></article>`).join('');
+const renderFavs=()=>document.getElementById('favlist').innerHTML=favNow().map(d=>`<article class="fav" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b"><div class="row"><h3>${esc(d.n)}</h3><span class="price">${rs(d.p)}</span></div><p class="muted">${esc(descOf(d))}</p><span class="tag">${esc(d.cat)}</span></div></article>`).join('');
 
 /* menu board */
 const renderBoard=()=>document.getElementById('board').innerHTML=CATS.map(cat=>{
@@ -498,7 +524,7 @@ const renderBoard=()=>document.getElementById('board').innerHTML=CATS.map(cat=>{
 }
 /* cafe illustration */
 {
-  const s=document.getElementById('cafe');const sm=['Americano','Iced Matcha','Strawberry Smoothie','Peach Ice Tea','Mango Lemonade'].map(n=>D.find(d=>d.n===n));
+  const s=document.getElementById('cafe');const sm=['Americano','Iced Matcha','Strawberry Smoothie','Peach Ice Tea','Mango Lemonade'].map(n=>BASE.find(d=>d.n===n));
   s.innerHTML=`<rect width="600" height="340" fill="#1f4d3a"/><rect x="40" y="24" width="250" height="140" rx="8" fill="#14382a" stroke="#c8873a" stroke-width="6"/>
   <text x="62" y="62" fill="#f7f1e5" font-family="Fraunces,serif" font-size="26">Jikmis Cafe</text>
   ${['Coffee','Smoothie','Matcha Latte','Coconut'].map((t,i)=>`<text x="62" y="${90+i*18}" fill="#e9c08f" font-family="Inter,sans-serif" font-size="13">${t}</text><line x1="160" y1="${86+i*18}" x2="268" y2="${86+i*18}" stroke="#f7f1e5" stroke-opacity=".3" stroke-dasharray="2 4"/>`).join('')}
@@ -509,9 +535,9 @@ const renderBoard=()=>document.getElementById('board').innerHTML=CATS.map(cat=>{
 
 /* recipes */
 let cat='All';
-document.getElementById('tools').insertAdjacentHTML('beforeend',['All',...CATS].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c==='All'}">${esc(c)}</button>`).join(''));
+const renderChips=()=>{if(cat!=='All'&&!CATS.includes(cat))cat='All';document.getElementById('tools').innerHTML=['All',...CATS].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')};
 const grid=document.getElementById('rgrid');
-const RK=d=>d.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const RK=d=>d.id;
 const REC={};let PW='',staff=false;
 const api=async(url,opt={})=>{const r=await fetch(url,{...opt,headers:{'content-type':'application/json',...(PW?{'x-admin-password':PW}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||('HTTP '+r.status)),{status:r.status});return j};
 const filled=r=>r&&(r.serving||r.prep||(r.ingredients||[]).length||(r.steps||[]).length||r.notes);
@@ -525,18 +551,39 @@ const cardBody=(d,i)=>{const r=REC[RK(d)]||{};
   ${(r.ingredients||[]).length?`<div class="cing">${r.ingredients.filter(x=>x.name).map(x=>`<span style="--ic:${icol(x.name)}"><b>${esc(amt(x))}</b> ${esc(x.name)}</span>`).join('')}</div>`:''}
   <div class="pick">${tempTag(d)}${ORD[i]?`<span class="step"><button class="sm" data-m="${i}" aria-label="One less">−</button><b>${ORD[i]}</b><button class="sm" data-p="${i}" aria-label="One more">+</button></span>`:`<button class="ebtn pbtn" data-p="${i}">Add to order</button>`}</div>
   <div class="row btns">${filled(r)?`<button class="ebtn sbtn" data-s="${i}">Show recipe</button>`:''}<button class="ebtn" data-e="${i}">${filled(r)?'Edit':'Add recipe'}</button></div>${r.by?`<span class="tag">by ${esc(r.by)}</span>`:''}`};
-grid.innerHTML=D.map((d,i)=>`<article class="rc" data-i="${i}" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b" id="cb${i}">${cardBody(d,i)}</div></article>`).join('');
-const redraw=()=>{renderFavs();renderBoard();D.forEach((d,i)=>{document.getElementById('cb'+i).innerHTML=cardBody(d,i)});
+const renderGrid=()=>{grid.innerHTML=D.map((d,i)=>`<article class="rc" data-i="${i}" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b" id="cb${i}">${cardBody(d,i)}</div></article>`).join('')};
+const LOOKS={tall:'Tall glass',jar:'Jar',mug:'Mug',cup:'Cup and saucer'};
+const lookV=(lk,temp)=>{lk=lk||{};const g=LOOKS[lk.g]?lk.g:'tall';const col=/^#[0-9a-f]{6}$/i.test(lk.color||'')?lk.color:'#c49a6c';
+  const top=['foam','whip','cloud'].includes(lk.top)?lk.top:undefined;return {g,l:top==='cloud'?[col]:[col],ice:!!lk.ice,straw:!!lk.straw,top,hot:temp==='hot'||((g==='mug'||g==='cup')&&temp!=='cold')}};
+const mkDish=(id,o,base)=>{const v=base&&!o.look?base.v:lookV(o.look,(REC[id]||{}).temp);return {id,cat:o.cat||(base&&base.cat)||'Other',n:o.name||(base&&base.n)||'New dish',p:+o.price||(base&&base.p)||0,v,c:(base&&!o.look)?base.c:v.l[v.l.length-1],custom:!base}};
+const rebuildD=()=>{const keep=ordSeq.map(i=>[D[i]&&D[i].id,ORD[i]]);const out=[];
+  for(const b of BASE){const o=(REC[b.id]||{}).dish;if(o&&o.hidden)continue;out.push(o?mkDish(b.id,o,b):b)}
+  Object.entries(REC).filter(([k,r])=>r&&r.dish&&r.dish.custom&&!r.dish.hidden).sort((a,b)=>String(a[1].dish.created||'').localeCompare(String(b[1].dish.created||''))).forEach(([k,r])=>out.push(mkDish(k,r.dish,null)));
+  D=out;CATS=[...new Set(D.map(d=>d.cat))];
+  for(const k in ORD)delete ORD[k];ordSeq=[];keep.forEach(([id,q])=>{const j=D.findIndex(d=>d.id===id);if(j>=0&&q){ORD[j]=q;ordSeq.push(j)}})};
+const redraw=()=>{rebuildD();renderChips();renderGrid();renderFavs();renderBoard();apply();
+  const mn=D.length?Math.min(...D.map(d=>d.p).filter(x=>x>0)):0;document.getElementById('mcount').textContent=D.length+' drinks in '+CATS.length+' groups. All prices in Nepali rupees.';
+  document.getElementById('fcount').textContent=D.length;document.getElementById('gcount').textContent=CATS.length;document.getElementById('fmin').textContent=rs(mn);
   ordUpdate();document.getElementById('done').textContent=staff?D.filter(d=>filled(REC[RK(d)])).length+' of '+D.length+' recipes written':D.length+' drinks'};
 /* editor */
 const ed=document.getElementById('ed'),rows=document.getElementById('ingrows');let cur=-1;
 const rowHtml=(x={})=>`<div class="irow"><input aria-label="Ingredient" placeholder="Ingredient" value="${esc(x.name||'')}"><input aria-label="Amount" placeholder="Amount" value="${esc(x.amount||'')}"><input aria-label="Unit" placeholder="Unit" value="${esc(x.unit||'')}"><button type="button" class="x" aria-label="Remove ingredient">×</button></div>`;
-const openEd=i=>{cur=i;const d=D[i],r=REC[RK(d)]||{};document.getElementById('edt').textContent=d.n;document.getElementById('eds').textContent=d.cat+' · '+rs(d.p);
+const lookNow=()=>({g:document.getElementById('f-glass').value,color:document.getElementById('f-color').value,top:document.getElementById('f-top').value,ice:document.getElementById('f-ice').checked,straw:document.getElementById('f-straw').checked});
+const drawLook=()=>{document.getElementById('lprev').innerHTML=cup(lookV(lookNow(),document.getElementById('f-temp').value))};
+['f-glass','f-color','f-top','f-ice','f-straw','f-temp'].forEach(id=>document.getElementById(id).addEventListener('input',drawLook));
+const openEd=i=>{cur=i;const isNew=i==='new';const d=isNew?null:D[i],r=isNew?{}:(REC[RK(d)]||{});const dish=r.dish||{};
+  document.getElementById('edt').textContent=isNew?'New dish':d.n;document.getElementById('eds').textContent=isNew?'Fill in the dish, then its recipe':d.cat+' · '+rs(d.p);
+  document.getElementById('catlist').innerHTML=CATS.map(c=>`<option value="${esc(c)}">`).join('');
+  document.getElementById('f-name').value=isNew?'':d.n;document.getElementById('f-cat').value=isNew?(cat!=='All'?cat:''):d.cat;document.getElementById('f-price').value=isNew?'':d.p;
+  const custom=isNew||(d&&d.custom);document.getElementById('lookf').hidden=!custom;
+  const lk=dish.look||{};document.getElementById('f-glass').value=LOOKS[lk.g]?lk.g:'tall';document.getElementById('f-color').value=/^#[0-9a-f]{6}$/i.test(lk.color||'')?lk.color:'#c49a6c';
+  document.getElementById('f-top').value=lk.top||'';document.getElementById('f-ice').checked=isNew?true:!!lk.ice;document.getElementById('f-straw').checked=isNew?true:!!lk.straw;
+  document.getElementById('edrm').hidden=isNew;document.getElementById('edrm').dataset.sure='';document.getElementById('edrm').textContent='Remove dish';
   document.getElementById('f-desc').value=r.description||'';document.getElementById('f-temp').value=r.temp||'';document.getElementById('f-serving').value=r.serving||'';document.getElementById('f-prep').value=r.prep||'';
   rows.innerHTML=((r.ingredients||[]).length?r.ingredients:[{},{},{}]).map(rowHtml).join('');
   document.getElementById('f-steps').value=(r.steps||[]).join('\n');document.getElementById('f-notes').value=r.notes||'';
   document.getElementById('f-by').value=r.by||(()=>{try{return localStorage.getItem('jikmis-by')||''}catch(e){return ''}})();
-  document.getElementById('edmsg').textContent='';ed.hidden=false;document.body.style.overflow='hidden';document.getElementById('f-desc').focus()};
+  drawLook();document.getElementById('edmsg').textContent='';ed.hidden=false;document.body.style.overflow='hidden';document.getElementById(isNew?'f-name':'f-desc').focus()};
 const closeEd=()=>{ed.hidden=true;document.body.style.overflow='';const b=document.querySelector(`[data-e="${cur}"]`);b&&b.focus()};
 const ICOL=[[/ice/,'#bfe3f2'],[/espresso|coffee|shot/,'#6b4226'],[/matcha/,'#7fae4f'],[/choco|cocoa|mocha/,'#5a3420'],[/caramel/,'#c8873a'],[/honey/,'#e0a730'],[/coconut|cream|whip/,'#f1ead8'],[/milk/,'#efe4d0'],[/straw/,'#e05a6c'],[/blue/,'#5b5fa8'],[/mango/,'#f2b233'],[/peach/,'#f3a07a'],[/apple/,'#9ec24a'],[/lemon|lime/,'#f2d44a'],[/orange/,'#e88a2a'],[/hazel|nut/,'#a0703f'],[/tea/,'#c97a32'],[/syrup|sugar/,'#d9b38c'],[/water/,'#d6ecf5']];
 const icol=n=>{n=(n||'').toLowerCase();for(const [re,c] of ICOL)if(re.test(n))return c;return '#cbbfa9'};
@@ -589,15 +636,27 @@ rows.addEventListener('click',e=>{if(e.target.classList.contains('x'))e.target.p
 document.getElementById('edx').addEventListener('click',closeEd);document.getElementById('edc').addEventListener('click',closeEd);
 ed.addEventListener('click',e=>{if(e.target===ed)closeEd()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ed.hidden)closeEd()});
-document.getElementById('edf').addEventListener('submit',async e=>{e.preventDefault();const d=D[cur],k=RK(d);
-  const r={description:document.getElementById('f-desc').value.trim(),temp:document.getElementById('f-temp').value,serving:document.getElementById('f-serving').value.trim(),prep:document.getElementById('f-prep').value.trim(),
+const saveRec=async(k,r)=>{await api('/api/recipes?id='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(r)});REC[k]=r;redraw()};
+document.getElementById('edrm').addEventListener('click',async()=>{const d=D[cur];if(!d)return;const msg=document.getElementById('edmsg');
+  if(document.getElementById('edrm').dataset.sure!=='1'){document.getElementById('edrm').dataset.sure='1';document.getElementById('edrm').textContent='Tap again to remove';msg.textContent='This hides "'+d.n+'" from the menu. Its recipe is kept.';return}
+  const k=RK(d),r={...(REC[k]||{})};r.dish={...(r.dish||{}),hidden:true};msg.textContent='Removing…';
+  try{await saveRec(k,r)}catch(err){msg.textContent='Could not remove: '+err.message;return}closeEd();toast(d.n+' removed from the menu.')});
+document.getElementById('edf').addEventListener('submit',async e=>{e.preventDefault();const isNew=cur==='new';const d=isNew?null:D[cur];
+  const nm=document.getElementById('f-name').value.trim(),ct=document.getElementById('f-cat').value.trim(),pr=Math.round(+document.getElementById('f-price').value);
+  if(!nm||!ct||!(pr>0)){document.getElementById('edmsg').textContent='Name, category and price are needed.';return}
+  const k=isNew?'x-'+(slug(nm)||'dish').slice(0,40)+'-'+Math.random().toString(36).slice(2,6):RK(d);
+  const old=isNew?{}:(REC[k]||{}),base=BASE.find(b=>b.id===k);
+  let dish;if(base){dish=(nm!==base.n||ct!==base.cat||pr!==base.p)?{name:nm,cat:ct,price:pr}:undefined}
+  else dish={...(old.dish||{}),custom:true,name:nm,cat:ct,price:pr,look:lookNow(),created:(old.dish&&old.dish.created)||new Date().toISOString(),hidden:false};
+  const r={...(dish?{dish}:{}),description:document.getElementById('f-desc').value.trim(),temp:document.getElementById('f-temp').value,serving:document.getElementById('f-serving').value.trim(),prep:document.getElementById('f-prep').value.trim(),
     ingredients:[...rows.children].map(rw=>{const [a,b,c]=rw.querySelectorAll('input');return{name:a.value.trim(),amount:b.value.trim(),unit:c.value.trim()}}).filter(x=>x.name),
     steps:document.getElementById('f-steps').value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean),
     notes:document.getElementById('f-notes').value.trim(),by:document.getElementById('f-by').value.trim(),updated:new Date().toLocaleString()};
   try{localStorage.setItem('jikmis-by',r.by)}catch(_){}
   const msg=document.getElementById('edmsg');
-  msg.textContent='Saving…';try{await api('/api/recipes?id='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(r)})}catch(err){msg.textContent=err.status===401?'Signed out. Sign in again to save.':'Could not save: '+err.message;return}
-  REC[k]=r;redraw();closeEd();toast('Saved. The site shows it now.')});
+  msg.textContent='Saving…';try{await saveRec(k,r)}catch(err){msg.textContent=err.status===401?'Signed out. Sign in again to save.':'Could not save: '+err.message;return}
+  closeEd();toast(isNew?nm+' added to the menu.':'Saved. The site shows it now.')});
+document.getElementById('adddish').addEventListener('click',()=>openEd('new'));
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3500)};
 document.getElementById('copyall').addEventListener('click',async()=>{const txt=D.map(d=>{const r=REC[RK(d)]||{};return [d.n+' ('+d.cat+', '+rs(d.p)+')','Description: '+descOf(d),'Serving: '+(r.serving||'-'),'Prep time: '+(r.prep||'-'),'Ingredients:',...(r.ingredients||[]).map(x=>'- '+[x.amount,x.unit,x.name].filter(Boolean).join(' ')),'Steps:',...(r.steps||[]).map((x,i)=>(i+1)+'. '+x),r.notes?'Notes: '+r.notes:''].filter(Boolean).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(txt);toast('All recipes copied.')}catch(e){toast('Copy did not work in this browser.')}});
@@ -613,9 +672,9 @@ document.getElementById('lgf').addEventListener('submit',async e=>{e.preventDefa
   try{const j=await api('/api/recipes?full=1');for(const k in REC)delete REC[k];Object.assign(REC,j.recipes||{});try{sessionStorage.setItem('jikmis-pw',PW)}catch(_){}document.getElementById('f-pw').value='';closeLg();setStaff(true);toast('Signed in.')}
   catch(err){PW='';m.textContent=err.status===401?'Wrong password. Check it matches ADMIN_PASSWORD in Vercel exactly (capitals count).':err.status===404?'The sign-in service was not found. Open the site from your vercel.app link.':'Could not sign in: '+err.message}});
 (async()=>{try{PW=sessionStorage.getItem('jikmis-pw')||''}catch(_){}if(PW){staff=true;setStaff(true)}await load()})();
-const apply=()=>{const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
   grid.querySelectorAll('.rc').forEach(el=>{const d=D[el.dataset.i];const ok=(cat==='All'||d.cat===cat)&&(!q||(d.n+' '+d.cat).toLowerCase().includes(q));el.hidden=!ok;if(ok)n++});
-  document.getElementById('empty').style.display=n?'none':'block'};
+  document.getElementById('empty').style.display=n?'none':'block'}
 document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
 document.getElementById('q').addEventListener('input',apply);
 

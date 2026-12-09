@@ -33,13 +33,37 @@ function isStaff(req) {
 
 const str = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 
+function cleanDish(d) {
+  if (!d || typeof d !== "object") return undefined;
+  const out = {};
+  if (d.name !== undefined) out.name = str(d.name, 60);
+  if (d.cat !== undefined) out.cat = str(d.cat, 40);
+  if (d.price !== undefined) out.price = Math.max(0, Math.min(100000, Math.round(Number(d.price) || 0)));
+  if (d.custom) out.custom = true;
+  if (d.hidden) out.hidden = true;
+  if (d.created) out.created = str(d.created, 40);
+  if (d.look && typeof d.look === "object") {
+    const l = d.look;
+    out.look = {
+      g: ["tall", "jar", "mug", "cup"].includes(l.g) ? l.g : "tall",
+      color: /^#[0-9a-f]{6}$/i.test(l.color || "") ? l.color : "#c49a6c",
+      top: ["foam", "whip", "cloud"].includes(l.top) ? l.top : "",
+      ice: !!l.ice,
+      straw: !!l.straw,
+    };
+  }
+  return out;
+}
+
 function clean(body) {
   const ingredients = (Array.isArray(body.ingredients) ? body.ingredients : [])
     .slice(0, 40)
     .map((x) => ({ name: str(x?.name, 80), amount: str(x?.amount, 20), unit: str(x?.unit, 20) }))
     .filter((x) => x.name);
   const steps = (Array.isArray(body.steps) ? body.steps : []).slice(0, 40).map((x) => str(x, 400)).filter(Boolean);
+  const dish = cleanDish(body.dish);
   return {
+    ...(dish ? { dish } : {}),
     description: str(body.description, 300),
     temp: ["hot", "cold"].includes(body.temp) ? body.temp : "",
     serving: str(body.serving, 60),
@@ -52,7 +76,8 @@ function clean(body) {
   };
 }
 
-const publicView = (r) => ({ description: r.description || "" }); // visitors never get the recipe itself
+// Visitors get the dish card (name, category, price, look) and its description, never the recipe itself.
+const publicView = (r) => ({ description: r.description || "", temp: r.temp || "", ...(r.dish ? { dish: r.dish } : {}) });
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
