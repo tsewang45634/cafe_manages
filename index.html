@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jikmis">
 <title>Jikmis Cafe</title>
 <meta name="description" content="Jikmis Cafe: coffee, matcha lattes, smoothies, ice teas, lemonades and coconut cloud drinks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +87,7 @@ footer{background:#10261c;color:var(--cream)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ivy2);border-color:var(--ivy2);color:#fff}
-#q{min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);flex:1 1 220px;max-width:340px}
+#q{display:block;width:100%;max-width:420px;margin-bottom:12px;min-height:46px;font-size:16px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .rc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .rc .art{background:color-mix(in srgb,var(--c) 20%,var(--bg));height:170px;display:grid;place-items:center}
@@ -120,6 +128,59 @@ details ol,details ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size
 #edmsg{margin-right:auto;font-size:14px;color:var(--car)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:#10261c;color:#f7f1e5;padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px)}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.irow input:first-child{grid-column:1/-1}}
+.tabbar{display:none}
+.inst{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--car);background:var(--car);color:#1d1408;font:600 14px Inter,sans-serif;cursor:pointer}
+nav:not(.tabbar){padding-top:max(10px,env(safe-area-inset-top))}
+@media(max-width:700px){
+html{scroll-padding-top:64px}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+nav:not(.tabbar) a.l{display:none}
+nav:not(.tabbar) .wrap{flex-wrap:nowrap}
+.logo{width:auto;font-size:22px}
+.tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;background:var(--ivy);border-top:1px solid #ffffff22;padding:4px 4px env(safe-area-inset-bottom)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#cfdccf;text-decoration:none;font:500 12px Inter,sans-serif;border-radius:12px}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:#fff;background:#ffffff14;box-shadow:none}
+.tabbar a.on svg{stroke:#f3c487}
+.hero h1{font-size:clamp(34px,9vw,44px)}
+.hero p{font-size:16px}
+.acts .btn{flex:1 1 auto;justify-content:center}
+.scene{height:220px}
+.favs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px;scrollbar-width:none}
+.favs::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}
+.fav{flex:0 0 78%;flex-direction:column;scroll-snap-align:center}
+.fav .art{width:auto;height:170px;min-height:0}
+.fav .art svg{height:150px}
+.board{columns:1}
+.about{gap:20px}
+.cafe{height:220px}
+.tools{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 4px;scrollbar-width:none;margin-bottom:16px}
+.chip{flex:none}
+#q{max-width:none}
+.rtools .btn{min-height:40px;padding:0 14px;font-size:14px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rc{border-radius:14px}
+.rc .art{height:118px}
+.rc .art svg{height:104px}
+.rc .b{padding:10px 12px 12px;gap:6px}
+.rc .row{flex-direction:column;align-items:flex-start;gap:2px}
+.rc h3{font-size:16px}
+.rc .price{font-size:14px}
+.meta span{font-size:12px;padding:2px 8px}
+.rdesc{font-size:13px}
+.rdesc.none{font-size:12px}
+.ebtn{width:100%;min-height:40px;font-size:14px}
+.ov{place-items:end stretch;padding:0}
+.edbox{width:100%;max-height:94svh;border-radius:22px 22px 0 0;padding:18px 16px 0;animation:up .22s ease-out}
+.edact{position:sticky;bottom:0;background:var(--panel);margin:16px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.edact .btn{flex:1 1 0;justify-content:center}
+#edmsg{flex-basis:100%;margin:0}
+#toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.edbox{animation:none}}
+@media(display-mode:standalone){.inst{display:none!important}}
 [hidden]{display:none!important}
 @media(max-width:900px){.favs{grid-template-columns:minmax(0,1fr)}.fav{flex-direction:row}.fav .art{height:auto;width:40%;min-height:180px}.fav .art svg{height:160px}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero .top,.about{grid-template-columns:minmax(0,1fr)}}
@@ -134,7 +195,14 @@ details ol,details ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size
   <a class="l" href="#menu" data-p="home">Menu</a>
   <a class="l" href="#recipes" data-p="recipes">Recipes</a>
   <a class="l" href="#visit" data-p="home">Visit us</a>
+  <button class="inst" id="inst" type="button" hidden>Install app</button>
 </div></nav>
+<nav class="tabbar" aria-label="Sections">
+  <a class="l" href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="l" href="#menu"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg>Menu</a>
+  <a class="l" href="#recipes"><svg viewBox="0 0 24 24"><path d="M6 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M12 3v2M15 3v2"/></svg>Recipes</a>
+  <a class="l" href="#visit"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Visit</a>
+</nav>
 
 <main id="pg-home">
   <section class="band hero" id="home">
@@ -186,7 +254,8 @@ details ol,details ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size
   <section class="band">
     <div class="wrap">
       <div class="rtools"><div><b id="done"></b><div id="savemode">Loading saved recipes…</div></div><div class="acts"><button class="btn ghost staff" id="copyall" type="button" hidden>Copy all recipes</button><button class="btn ghost" id="signin" type="button">Staff sign in</button></div></div>
-      <div class="tools" id="tools"><input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks"></div>
+      <input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks" enterkeyhint="search">
+      <div class="tools" id="tools"></div>
       <div class="grid" id="rgrid"></div>
       <p class="empty" id="empty">No drinks match that search.</p>
       <p class="sample staff" hidden>Press Add recipe to write a drink's serving size, prep time, ingredients with amounts, steps and notes. Visitors see only the ingredient names as the description; amounts and steps stay private to staff.</p>
@@ -397,9 +466,15 @@ document.getElementById('q').addEventListener('input',apply);
 /* routing */
 const route=()=>{const h=location.hash.slice(1)||'home';const rec=h==='recipes';
   document.getElementById('pg-home').hidden=rec;document.getElementById('pg-recipes').hidden=!rec;
-  document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  document.querySelectorAll('a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
   if(rec)scrollTo(0,0);else{const t=document.getElementById(h);if(t&&h!=='home')t.scrollIntoView();else scrollTo(0,0)}};
 addEventListener('hashchange',route);route();
+/* app install + offline */
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+let deferred=null;const inst=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;inst.hidden=false});
+inst.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;inst.hidden=true});
+addEventListener('appinstalled',()=>{inst.hidden=true});
 }
 </script>
 </body>
