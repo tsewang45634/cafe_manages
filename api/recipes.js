@@ -2,23 +2,19 @@
 // GET  /api/recipes            -> public view: serving, prep and ingredient names only
 // GET  /api/recipes?full=1     -> staff view: everything (needs x-admin-password)
 // PUT  /api/recipes?id=<slug>  -> save one recipe (needs x-admin-password)
-// Storage: Upstash Redis over its REST API (add it from the Vercel Marketplace).
+// Storage: a Supabase table "recipes" (see supabase/schema.sql), reached with the server-only secret key.
 import { timingSafeEqual } from "node:crypto";
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+const SB_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const PASSWORD = process.env.ADMIN_PASSWORD || "";
-const KEY = "jikmis:recipes";
 
-async function redis(...cmd) {
-  const r = await fetch(URL_, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify(cmd),
-  });
-  const j = await r.json();
-  if (!r.ok || j.error) throw new Error(j.error || `Redis HTTP ${r.status}`);
-  return j.result;
+async function sb(path, opt = {}) {
+  const headers = { apikey: SB_KEY, "Content-Type": "application/json", ...(opt.headers || {}) };
+  if (SB_KEY.startsWith("eyJ")) headers.Authorization = `Bearer ${SB_KEY}`; // older JWT-style keys
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, { ...opt, headers });
+  if (!r.ok) throw new Error(`Supabase HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.status === 204 || r.status === 201 ? null : r.json();
 }
 
 function isStaff(req) {
@@ -55,20 +51,15 @@ const publicView = (r) => ({
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  if (!URL_ || !TOKEN) return res.status(503).json({ error: "Recipe storage is not set up yet" });
+  if (!SB_URL || !SB_KEY) return res.status(503).json({ error: "Recipe storage is not set up yet" });
 
   try {
     if (req.method === "GET") {
       const full = req.query.full === "1";
       if (full && !isStaff(req)) return res.status(401).json({ error: "Wrong password" });
-      const flat = (await redis("HGETALL", KEY)) || [];
+      const rows = (await sb("recipes?select=id,data")) || [];
       const recipes = {};
-      for (let i = 0; i < flat.length; i += 2) {
-        try {
-          const r = JSON.parse(flat[i + 1]);
-          recipes[flat[i]] = full ? r : publicView(r);
-        } catch {}
-      }
+      for (const row of rows) if (row && row.data) recipes[row.id] = full ? row.data : publicView(row.data);
       return res.status(200).json({ recipes });
     }
 
@@ -78,13 +69,18 @@ export default async function handler(req, res) {
       if (!/^[a-z0-9-]+$/.test(id)) return res.status(400).json({ error: "Bad recipe id" });
       const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
       const recipe = clean(body);
-      await redis("HSET", KEY, id, JSON.stringify(recipe));
+      await sb("recipes?on_conflict=id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ id, data: recipe, updated_at: recipe.updated }),
+      });
       return res.status(200).json({ ok: true, recipe });
     }
 
     res.setHeader("Allow", "GET, PUT");
     return res.status(405).json({ error: "Method not allowed" });
   } catch (e) {
+    console.error(e);
     return res.status(500).json({ error: "Server error" });
   }
 }
