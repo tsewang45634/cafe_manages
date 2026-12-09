@@ -5,7 +5,14 @@
 // Storage: a Supabase table "recipes" (see supabase/schema.sql), reached with the server-only secret key.
 import { timingSafeEqual } from "node:crypto";
 
-const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim().replace(/\/$/, "");
+const fixUrl = (u) => {
+  u = (u || "").trim().replace(/\/+$/, "");
+  const m = u.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/); // dashboard link pasted by mistake
+  if (m) return `https://${m[1]}.supabase.co`;
+  if (/^[a-z0-9]{15,}$/.test(u)) return `https://${u}.supabase.co`; // bare project id
+  return u;
+};
+const SB_URL = fixUrl(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL);
 const SB_KEY = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 const PASSWORD = (process.env.ADMIN_PASSWORD || "").trim();
 
