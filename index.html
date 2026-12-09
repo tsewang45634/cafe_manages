@@ -113,7 +113,7 @@ details ol,details ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size
 .btns{flex-direction:row!important;gap:8px;flex-wrap:wrap}
 .btns .ebtn{flex:1 1 auto;width:auto}
 .sbtn{background:var(--ivy2);color:#fff}
-.svh{margin:16px 0 6px;font:600 15px Inter,sans-serif;color:var(--car)}
+.svh{margin:18px 0 8px;font:700 16px Inter,sans-serif;color:var(--ink)}
 .itab{width:100%;border-collapse:collapse}
 .itab td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .itab td:last-child{text-align:right;white-space:nowrap;color:var(--soft)}
@@ -219,6 +219,30 @@ body.ordering{padding-bottom:84px}
 .oing{margin:8px 0 0;font-size:14px;color:var(--soft)}
 .osteps{margin:6px 0 0;padding-left:22px;font-size:15px}
 .osep{margin:18px 0 4px;font-weight:700;color:#8a3a12}
+.itiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.itile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 16px;overflow:hidden}
+.itile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--ic)}
+.itile b{display:block;font:700 24px/1.1 Inter,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.itile span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.itiles.small{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-top:10px}
+.itiles.small .itile b{font-size:20px}
+.bsteps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.bsteps li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px Inter,sans-serif}
+.ocup .bsteps{margin-top:10px}
+.bnote{background:#fff4d6;color:#5a4410;border-radius:10px;padding:8px 12px;font-size:15px;margin:10px 0 0}
+.rhead2{display:flex;align-items:center;gap:14px;border-radius:16px;padding:10px 14px;margin-bottom:4px}
+.rhead2.cold{background:#d8ebf5;color:#1d4e6b}
+.rhead2.hot{background:#f8dccb;color:#8a3a12}
+.rart svg{width:64px;height:90px;display:block}
+.rbig{font:700 26px Fraunces,serif}
+.rhead2 .meta span{background:#ffffff99;color:inherit}
+.ocup{border-left:8px solid #8cc3e0}
+.ocup.hot{border-left-color:#e8956a}
+.omini svg{width:30px;height:42px;display:block}
+.cing{display:flex;flex-wrap:wrap;gap:4px}
+.cing span{font-size:13px;background:color-mix(in srgb,var(--ic) 35%,var(--panel));border-radius:8px;padding:2px 8px}
+.cing b{font-weight:700}
 [hidden]{display:none!important}
 @media(max-width:900px){.favs{grid-template-columns:minmax(0,1fr)}.fav{flex-direction:row}.fav .art{height:auto;width:40%;min-height:180px}.fav .art svg{height:160px}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero .top,.about{grid-template-columns:minmax(0,1fr)}}
@@ -498,6 +522,7 @@ const cardBody=(d,i)=>{const r=REC[RK(d)]||{};
   const top=`<div class="row"><h3>${esc(d.n)}</h3><span class="price">${rs(d.p)}</span></div><span class="tag">${esc(d.cat)}</span><p class="rdesc">${esc(descOf(d))}</p>`;
   if(!staff)return top;
   return top+`<div class="meta"><span class="${r.serving?'':'todo'}">${r.serving?esc(r.serving):'Serving size to add'}</span><span class="${r.prep?'':'todo'}">${r.prep?esc(r.prep):'Prep time to add'}</span></div>
+  ${(r.ingredients||[]).length?`<div class="cing">${r.ingredients.filter(x=>x.name).map(x=>`<span style="--ic:${icol(x.name)}"><b>${esc(amt(x))}</b> ${esc(x.name)}</span>`).join('')}</div>`:''}
   <div class="pick">${tempTag(d)}${ORD[i]?`<span class="step"><button class="sm" data-m="${i}" aria-label="One less">−</button><b>${ORD[i]}</b><button class="sm" data-p="${i}" aria-label="One more">+</button></span>`:`<button class="ebtn pbtn" data-p="${i}">Add to order</button>`}</div>
   <div class="row btns">${filled(r)?`<button class="ebtn sbtn" data-s="${i}">Show recipe</button>`:''}<button class="ebtn" data-e="${i}">${filled(r)?'Edit':'Add recipe'}</button></div>${r.by?`<span class="tag">by ${esc(r.by)}</span>`:''}`};
 grid.innerHTML=D.map((d,i)=>`<article class="rc" data-i="${i}" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b" id="cb${i}">${cardBody(d,i)}</div></article>`).join('');
@@ -513,13 +538,18 @@ const openEd=i=>{cur=i;const d=D[i],r=REC[RK(d)]||{};document.getElementById('ed
   document.getElementById('f-by').value=r.by||(()=>{try{return localStorage.getItem('jikmis-by')||''}catch(e){return ''}})();
   document.getElementById('edmsg').textContent='';ed.hidden=false;document.body.style.overflow='hidden';document.getElementById('f-desc').focus()};
 const closeEd=()=>{ed.hidden=true;document.body.style.overflow='';const b=document.querySelector(`[data-e="${cur}"]`);b&&b.focus()};
+const ICOL=[[/ice/,'#bfe3f2'],[/espresso|coffee|shot/,'#6b4226'],[/matcha/,'#7fae4f'],[/choco|cocoa|mocha/,'#5a3420'],[/caramel/,'#c8873a'],[/honey/,'#e0a730'],[/coconut|cream|whip/,'#f1ead8'],[/milk/,'#efe4d0'],[/straw/,'#e05a6c'],[/blue/,'#5b5fa8'],[/mango/,'#f2b233'],[/peach/,'#f3a07a'],[/apple/,'#9ec24a'],[/lemon|lime/,'#f2d44a'],[/orange/,'#e88a2a'],[/hazel|nut/,'#a0703f'],[/tea/,'#c97a32'],[/syrup|sugar/,'#d9b38c'],[/water/,'#d6ecf5']];
+const icol=n=>{n=(n||'').toLowerCase();for(const [re,c] of ICOL)if(re.test(n))return c;return '#cbbfa9'};
+const amt=x=>[x.amount,x.unit].filter(Boolean).join(' ');
+const ingTiles=(ing,cls='')=>ing.length?`<div class="itiles ${cls}">${ing.map(x=>`<div class="itile" style="--ic:${icol(x.name)}"><b>${esc(amt(x)||'–')}</b><span>${esc(x.name)}</span></div>`).join('')}</div>`:'<p class="muted">No ingredients saved yet.</p>';
+const stepList=st=>st.length?`<ol class="bsteps">${st.map((x,k)=>`<li><span class="bn">${k+1}</span><span>${esc(x)}</span></li>`).join('')}</ol>`:'<p class="muted">No steps saved yet.</p>';
 const sv=document.getElementById('sv');let svi=-1;
 const showRec=i=>{svi=i;const d=D[i],r=REC[RK(d)]||{};document.getElementById('svt').textContent=d.n;document.getElementById('svs').textContent=d.cat+' · '+rs(d.p);
   const ing=(r.ingredients||[]).filter(x=>x.name),st=(r.steps||[]).filter(Boolean);
-  document.getElementById('svb').innerHTML=`<p class="rdesc">${esc(descOf(d))}</p><div class="meta" style="margin:12px 0">${r.serving?`<span>${esc(r.serving)}</span>`:''}${r.prep?`<span>${esc(r.prep)}</span>`:''}</div>
-  <h4 class="svh">Ingredients</h4>${ing.length?`<table class="itab"><tbody>${ing.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc([x.amount,x.unit].filter(Boolean).join(' '))}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">None yet.</p>'}
-  <h4 class="svh">Steps</h4>${st.length?`<ol class="steps">${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="muted">None yet.</p>'}
-  ${r.notes?`<h4 class="svh">Notes</h4><p>${esc(r.notes)}</p>`:''}${r.by?`<p class="tag">Written by ${esc(r.by)}</p>`:''}`;
+  document.getElementById('svb').innerHTML=`<div class="rhead2 ${tempOf(d)}"><div class="rart">${cup(d.v)}</div><div><div class="rbig">${tempOf(d)==='hot'?'Hot':'Cold'}</div><div class="meta">${r.serving?`<span>${esc(r.serving)}</span>`:''}${r.prep?`<span>${esc(r.prep)}</span>`:''}</div></div></div>
+  <h4 class="svh">Ingredients</h4>${ingTiles(ing)}
+  <h4 class="svh">Steps</h4>${stepList(st)}
+  ${r.notes?`<h4 class="svh">Notes</h4><p class="bnote">${esc(r.notes)}</p>`:''}${r.by?`<p class="tag">Written by ${esc(r.by)}</p>`:''}`;
   sv.hidden=false;document.body.style.overflow='hidden';document.getElementById('svx').focus()};
 const closeSv=()=>{sv.hidden=true;document.body.style.overflow=''};
 document.getElementById('svx').addEventListener('click',closeSv);document.getElementById('svc').addEventListener('click',closeSv);
@@ -540,9 +570,8 @@ const openOrder=()=>{const list=makeList();let n=0,sawHot=false;
   document.getElementById('olist').innerHTML=list.map(i=>{const d=D[i],r=REC[RK(d)]||{},h=tempOf(d)==='hot';n++;
     const sep=h&&!sawHot?(sawHot=true,'<li class="osep">Now the hot drinks</li>'):'';
     const ing=(r.ingredients||[]).filter(x=>x.name),st=(r.steps||[]).filter(Boolean);
-    return sep+`<li class="ocup"><label class="ohead"><input type="checkbox" aria-label="Done"><span class="onum">${n}</span><span class="oname">${esc(d.n)}</span>${tempTag(d)}</label>
-      ${ing.length?`<p class="oing">${ing.map(x=>esc([x.amount,x.unit].filter(Boolean).join(' ')+(x.amount||x.unit?' ':'')+x.name)).join(' · ')}</p>`:''}
-      ${st.length?`<ol class="osteps">${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="muted">No steps saved for this drink yet.</p>'}</li>`}).join('');
+    return sep+`<li class="ocup ${h?'hot':'cold'}"><label class="ohead"><input type="checkbox" aria-label="Done"><span class="onum">${n}</span><span class="omini">${cup(d.v)}</span><span class="oname">${esc(d.n)}</span>${tempTag(d)}</label>
+      ${ingTiles(ing,'small')}${stepList(st)}${r.notes?`<p class="bnote">${esc(r.notes)}</p>`:''}</li>`}).join('');
   os.hidden=false;document.body.style.overflow='hidden'};
 const closeOs=()=>{os.hidden=true;document.body.style.overflow=''};
 document.getElementById('omake').addEventListener('click',openOrder);
