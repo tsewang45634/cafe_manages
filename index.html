@@ -386,7 +386,7 @@ document.getElementById('lgx').addEventListener('click',closeLg);lg.addEventList
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lg.hidden)closeLg()});
 document.getElementById('lgf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('lgmsg');m.textContent='Checking…';PW=document.getElementById('f-pw').value;
   try{const j=await api('/api/recipes?full=1');for(const k in REC)delete REC[k];Object.assign(REC,j.recipes||{});try{sessionStorage.setItem('jikmis-pw',PW)}catch(_){}document.getElementById('f-pw').value='';closeLg();setStaff(true);toast('Signed in.')}
-  catch(err){PW='';m.textContent=err.status===401?'Wrong password.':'Could not sign in: '+err.message}});
+  catch(err){PW='';m.textContent=err.status===401?'Wrong password. Check it matches ADMIN_PASSWORD in Vercel exactly (capitals count).':err.status===404?'The sign-in service was not found. Open the site from your vercel.app link.':'Could not sign in: '+err.message}});
 (async()=>{try{PW=sessionStorage.getItem('jikmis-pw')||''}catch(_){}if(PW){staff=true;setStaff(true)}await load()})();
 const apply=()=>{const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
   grid.querySelectorAll('.rc').forEach(el=>{const d=D[el.dataset.i];const ok=(cat==='All'||d.cat===cat)&&(!q||(d.n+' '+d.cat).toLowerCase().includes(q));el.hidden=!ok;if(ok)n++});

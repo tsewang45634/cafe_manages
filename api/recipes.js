@@ -7,7 +7,7 @@ import { timingSafeEqual } from "node:crypto";
 
 const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
 const SB_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
-const PASSWORD = process.env.ADMIN_PASSWORD || "";
+const PASSWORD = (process.env.ADMIN_PASSWORD || "").trim();
 
 async function sb(path, opt = {}) {
   const headers = { apikey: SB_KEY, "Content-Type": "application/json", ...(opt.headers || {}) };
@@ -18,7 +18,7 @@ async function sb(path, opt = {}) {
 }
 
 function isStaff(req) {
-  const given = String(req.headers["x-admin-password"] || "");
+  const given = String(req.headers["x-admin-password"] || "").trim();
   if (!PASSWORD || !given) return false;
   const a = Buffer.from(given), b = Buffer.from(PASSWORD);
   return a.length === b.length && timingSafeEqual(a, b);
@@ -51,7 +51,11 @@ const publicView = (r) => ({
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  if (!SB_URL || !SB_KEY) return res.status(503).json({ error: "Recipe storage is not set up yet" });
+  const wantsStaff = req.method !== "GET" || req.query.full === "1";
+  if (wantsStaff && !PASSWORD)
+    return res.status(503).json({ error: "ADMIN_PASSWORD is not set in Vercel. Add it, then redeploy." });
+  if (!SB_URL || !SB_KEY)
+    return res.status(503).json({ error: "SUPABASE_URL or SUPABASE_SECRET_KEY is not set in Vercel. Add them, then redeploy." });
 
   try {
     if (req.method === "GET") {
