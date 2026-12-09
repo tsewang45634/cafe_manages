@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jikmis Cafe</title>
+<meta name="description" content="Jikmis Cafe: coffee, matcha lattes, smoothies, ice teas, lemonades and coconut cloud drinks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm neighbourhood cafe site, calm and friendly
+   IDEA the cafe's own chalk-and-ivy menu board, turned into a website
+   PICTURE illustrated drinks on a caramel counter under hanging ivy; every drink has its own glass
+   COLOUR ivy green field, cream ground, caramel accent, fruit colours in the drinks
+   TYPE Fraunces display + Inter text (owner's chosen fonts)
+   LAYOUT green hero band with title across the top and the counter scene beneath; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e5,#14201a);--panel:light-dark(#fffaf0,#1b2a22);--ink:light-dark(#1d2a22,#efe7d8);--soft:light-dark(#5a6a5f,#b5bfb5);--ivy:light-dark(#1f4d3a,#0f2a1f);--ivy2:#2f6b50;--leaf:#4f8f5f;--cream:#f7f1e5;--car:light-dark(#b8732c,#d9934a);--line:light-dark(#e3d8c3,#2c3d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--ivy);color:var(--cream);padding:10px max(5vw,16px);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.logo{font:700 24px Fraunces,Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:28px;height:28px}
+nav a.l{text-decoration:none;padding:10px 4px;font-weight:500;opacity:.85}
+nav a.l:hover,nav a.l.on{opacity:1;box-shadow:inset 0 -2px var(--car)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--car);background:var(--car);color:#1d1408;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.hero{background:var(--ivy);color:var(--cream);padding-bottom:0;position:relative;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,5.2vw,64px)}
+.hero p{font-size:18px;max-width:34em;margin:0 0 20px;opacity:.9}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.scene{display:block;width:100%;height:clamp(240px,30vw,380px);margin-top:4px}
+.vine{position:absolute;inset:0 0 auto 0;height:120px;width:100%;pointer-events:none;opacity:.55}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h p{margin:0;color:var(--soft);max-width:36em}
+.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fav{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.fav .art{background:color-mix(in srgb,var(--c) 22%,var(--bg));height:220px;display:grid;place-items:center}
+.fav .art svg{height:200px}
+.fav .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fav .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price{font-weight:600;color:var(--car);white-space:nowrap;font-variant-numeric:tabular-nums}
+.muted{color:var(--soft);margin:0}
+.menu{background:var(--ivy);color:var(--cream)}
+.menu .sec-h p{color:#cfdccf}
+.board{columns:3 300px;column-gap:40px}
+.cat{break-inside:avoid;margin-bottom:32px}
+.cat h3{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid var(--car);padding-bottom:8px;margin-bottom:6px}
+.cat h3 small{font:500 15px Inter,sans-serif;color:#e9c08f;white-space:nowrap}
+.item{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+.item span:nth-child(2){flex:1;border-bottom:1px dotted #ffffff40;transform:translateY(-4px)}
+.item b{font-weight:600;color:#f3c487;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:#cfdccf;margin:8px 0 0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.about p{font-size:17px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts b{display:block;font:700 30px Fraunces,serif;color:var(--car)}
+.cafe{background:color-mix(in srgb,var(--ivy2) 18%,var(--bg));border-radius:22px;height:340px;display:block;width:100%}
+footer{background:#10261c;color:var(--cream)}
+.visit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.visit h4{margin:0 0 6px;font:600 15px Inter,sans-serif;color:#e9c08f}
+.tbd{display:inline-block;border:1.5px dashed #e9c08f;border-radius:8px;padding:4px 10px;font-size:15px;color:#f7f1e5}
+.fine{border-top:1px solid #ffffff22;margin-top:32px;padding-top:16px;font-size:14px;color:#b9c7bb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rhead{background:var(--ivy);color:var(--cream)}
+.rhead p{max-width:40em;opacity:.9;font-size:17px;margin:12px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ivy2);border-color:var(--ivy2);color:#fff}
+#q{min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);flex:1 1 220px;max-width:340px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.rc .art{background:color-mix(in srgb,var(--c) 20%,var(--bg));height:170px;display:grid;place-items:center}
+.rc .art svg{height:150px}
+.rc .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rc .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rc h3{font-size:20px}
+.tag{font-size:13px;color:var(--soft)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{font-size:13px;background:color-mix(in srgb,var(--line) 60%,transparent);padding:3px 10px;border-radius:999px}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;color:var(--car)}
+details ol,details ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size:15px}
+.empty{text-align:center;color:var(--soft);padding:40px 0;display:none}
+.sample{font-size:13px;color:var(--soft);margin:16px 0 0}
+.ebtn{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ivy2);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.ebtn:hover{background:var(--ivy2);color:#fff}
+.meta span.todo{border:1.5px dashed var(--line);background:none;color:var(--soft)}
+.idesc{margin:-4px 0 6px;font-size:14px;color:#cfdccf}
+.rc .b>.row:last-child{margin-top:auto;padding-top:8px}
+.rdesc{margin:2px 0 0;font-size:15px;color:var(--ink)}
+.rdesc.none{color:var(--soft);font-size:14px}
+.rnote{font-size:14px;color:var(--soft);font-style:italic;margin:6px 0 0}
+.rtools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rtools b{font:700 20px Fraunces,serif}
+#savemode{font-size:14px;color:var(--soft)}
+.ov{position:fixed;inset:0;z-index:20;background:#0b1a1299;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.edbox{background:var(--panel);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100svh - 32px);overflow-y:auto;padding:24px}
+.edbox header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
+.edbox label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.edbox input,.edbox textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.edbox textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.irow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
+.x{min-height:44px;border:0;border-radius:10px;background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink);font-size:20px;cursor:pointer}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.edact{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:20px}
+#edmsg{margin-right:auto;font-size:14px;color:var(--car)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:#10261c;color:#f7f1e5;padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px)}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.irow input:first-child{grid-column:1/-1}}
+[hidden]{display:none!important}
+@media(max-width:900px){.favs{grid-template-columns:minmax(0,1fr)}.fav{flex-direction:row}.fav .art{height:auto;width:40%;min-height:180px}.fav .art svg{height:160px}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero .top,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fav{flex-direction:column}.fav .art{width:auto}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.facts b{font-size:24px}.visit{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 14px}.logo{width:100%}}
+@media(prefers-reduced-motion:no-preference){.steam path{animation:rise 3.2s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.1s}@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="9" ry="12" fill="#b8732c" transform="rotate(30 16 17)"/><path d="M10 26C15 19 17 14 22 8" stroke="#1f4d3a" stroke-width="2" fill="none"/></svg>Jikmis Cafe</a>
+  <a class="l" href="#home" data-p="home">Home</a>
+  <a class="l" href="#menu" data-p="home">Menu</a>
+  <a class="l" href="#recipes" data-p="recipes">Recipes</a>
+  <a class="l" href="#visit" data-p="home">Visit us</a>
+</div></nav>
+
+<main id="pg-home">
+  <section class="band hero" id="home">
+    <svg class="vine" id="vine" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <div class="wrap">
+      <div class="top">
+        <h1>Coffee, matcha and fruit drinks, made by hand</h1>
+        <div>
+          <p>Jikmis Cafe is a small cafe pouring espresso, cloud-topped coconut drinks, matcha lattes and fresh lemonades. Pull up a chair or take one to go.</p>
+          <div class="acts"><a class="btn" href="#menu">See the menu</a><a class="btn ghost" href="#recipes">How we make them</a></div>
+        </div>
+      </div>
+      <svg class="scene" id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cloud Coffee, Mango Matcha and Caramel Ice Latte on the counter"></svg>
+    </div>
+  </section>
+
+  <section class="band" id="favs">
+    <div class="wrap">
+      <div class="sec-h"><h2>House favourites</h2><p>The three drinks regulars order most. Each one is on the menu every day.</p></div>
+      <div class="favs" id="favlist"></div>
+    </div>
+  </section>
+
+  <section class="band menu" id="menu">
+    <div class="wrap">
+      <div class="sec-h"><h2>Drink menu</h2><p>26 drinks in 7 groups. All prices in Nepali rupees.</p></div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap about">
+      <svg class="cafe" id="cafe" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the cafe counter"></svg>
+      <div>
+        <h2>A small cafe with a long drinks list</h2>
+        <p>We started Jikmis Cafe to serve the drinks we wanted to drink ourselves: a proper espresso, iced lattes with real caramel, matcha whisked fresh, and fruit smoothies and lemonades made to order.</p>
+        <p>Every recipe is written down and made the same way each time, so your favourite tastes the same on every visit.</p>
+        <div class="facts"><div><b>26</b>drinks</div><div><b>7</b>groups</div><div><b>Rs 180</b>to start</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="pg-recipes" hidden>
+  <section class="band rhead">
+    <div class="wrap"><h1 style="font-size:clamp(40px,6vw,64px)">Our recipes</h1>
+    <p>How every drink on the menu is made: the size, the time it takes, what goes in and the steps behind the counter.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="rtools"><div><b id="done"></b><div id="savemode">Loading saved recipes…</div></div><div class="acts"><button class="btn ghost staff" id="copyall" type="button" hidden>Copy all recipes</button><button class="btn ghost" id="signin" type="button">Staff sign in</button></div></div>
+      <div class="tools" id="tools"><input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks"></div>
+      <div class="grid" id="rgrid"></div>
+      <p class="empty" id="empty">No drinks match that search.</p>
+      <p class="sample staff" hidden>Press Add recipe to write a drink's serving size, prep time, ingredients with amounts, steps and notes. Visitors see only the ingredient names as the description; amounts and steps stay private to staff.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="visit">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">Visit us</h2>
+    <div class="visit">
+      <div><h4>Address</h4><span class="tbd">Address to add</span></div>
+      <div><h4>Opening hours</h4><span class="tbd">Hours to add</span></div>
+      <div><h4>Phone</h4><span class="tbd">Phone to add</span></div>
+      <div><h4>Instagram</h4><span class="tbd">Handle to add</span></div>
+    </div>
+    <div class="fine"><span>© 2026 Jikmis Cafe</span><span>Dashed boxes are waiting for the cafe's details.</span></div>
+  </div>
+</footer>
+
+<div class="ov" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edt">
+  <form class="edbox" id="edf">
+    <header><div><h3 id="edt">Recipe</h3><span class="tag" id="eds"></span></div><button type="button" class="x" id="edx" aria-label="Close">×</button></header>
+    <div class="two"><div><label for="f-serving">Serving size</label><input id="f-serving" placeholder="e.g. 350 ml glass"></div><div><label for="f-prep">Prep time</label><input id="f-prep" placeholder="e.g. 4 minutes"></div></div>
+    <label>Ingredients</label><div id="ingrows"></div><button type="button" class="ebtn" id="addrow">Add ingredient</button>
+    <label for="f-steps">Steps</label><textarea id="f-steps" placeholder="One step per line"></textarea><p class="hint">Write one step per line. They are numbered for you.</p>
+    <label for="f-notes">Notes</label><textarea id="f-notes" style="min-height:70px" placeholder="Garnish, swaps, tips"></textarea>
+    <label for="f-by">Written by</label><input id="f-by" placeholder="Your name">
+    <div class="edact"><span id="edmsg" role="status"></span><button type="button" class="btn ghost" id="edc">Cancel</button><button type="submit" class="btn">Save recipe</button></div>
+  </form>
+</div>
+<div class="ov" id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgt">
+  <form class="edbox" id="lgf" style="width:min(420px,100%)">
+    <header><h3 id="lgt">Staff sign in</h3><button type="button" class="x" id="lgx" aria-label="Close">×</button></header>
+    <label for="f-pw">Password</label><input id="f-pw" type="password" autocomplete="current-password" required>
+    <div class="edact"><span id="lgmsg" role="status"></span><button type="submit" class="btn">Sign in</button></div>
+  </form>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const C={coffee:'#6b4226',latte:'#c49a6c',milk:'#efe4d0',mocha:'#5a3420',caramel:'#c8873a',orange:'#e88a2a',hazel:'#a0703f',straw:'#e05a6c',blue:'#5b5fa8',mango:'#f2b233',peach:'#f3a07a',apple:'#c5c24a',lemon:'#f2d44a',honey:'#e0a730',matcha:'#7fae4f',cocoa:'#efe7da',tea:'#c97a32'};
+const D=[
+['Coffee','Americano',180,{g:'mug',l:[C.coffee],hot:1}],
+['Coffee','Cafe Latte',200,{g:'mug',l:[C.latte],top:'foam',hot:1}],
+['Coffee','Ice Latte',280,{g:'tall',l:[C.milk,C.latte,C.coffee],ice:1,straw:1}],
+['Coffee','Hot Mocha',280,{g:'mug',l:[C.mocha],top:'whip',hot:1}],
+['Coffee','Mocha Frappe',320,{g:'tall',l:[C.mocha,'#8a5a3a'],top:'whip',straw:1}],
+['Coffee','Caramel Ice Latte',320,{g:'tall',l:[C.caramel,C.milk,C.latte,C.coffee],ice:1,straw:1,c:C.caramel}],
+['Coffee','Orange Espresso',220,{g:'tall',l:[C.orange,'#f0a050',C.coffee],ice:1,fruit:C.orange}],
+['Coffee','Hazelnut Macchiato',250,{g:'cup',l:[C.hazel],top:'foam',hot:1}],
+['Smoothie','Strawberry Smoothie',280,{g:'jar',l:[C.straw],straw:1,fruit:C.straw}],
+['Smoothie','Blueberry Smoothie',280,{g:'jar',l:[C.blue],straw:1,fruit:C.blue}],
+['Smoothie','Mango Smoothie',280,{g:'jar',l:[C.mango],straw:1,fruit:C.mango}],
+['Ice Tea','Peach Ice Tea',200,{g:'tall',l:[C.peach,C.tea],ice:1,fruit:C.peach}],
+['Ice Tea','Apple Ice Tea',200,{g:'tall',l:[C.apple,C.tea],ice:1,fruit:'#9ec24a'}],
+['Ice Tea','Lemon Ice Tea',200,{g:'tall',l:[C.tea],ice:1,fruit:C.lemon}],
+['Ice Tea','Honey Lemon Ice Tea',200,{g:'tall',l:[C.honey,C.tea],ice:1,fruit:C.lemon}],
+['Lemonade','Strawberry Lemonade',250,{g:'jar',l:[C.straw,'#f6c6c6'],ice:1,straw:1,fruit:C.lemon}],
+['Lemonade','Blueberry Lemonade',250,{g:'jar',l:[C.blue,'#c9c6ea'],ice:1,straw:1,fruit:C.lemon}],
+['Lemonade','Mango Lemonade',250,{g:'jar',l:[C.mango,'#fbe3a0'],ice:1,straw:1,fruit:C.lemon}],
+['Honey Hot Lemon','Honey Hot Lemon',180,{g:'cup',l:[C.honey],hot:1,fruit:C.lemon}],
+['Matcha Latte','Iced Matcha',300,{g:'tall',l:[C.milk,C.matcha],ice:1,straw:1}],
+['Matcha Latte','Mango Matcha',350,{g:'tall',l:[C.mango,C.milk,C.matcha],ice:1,straw:1,c:C.matcha}],
+['Matcha Latte','Strawberry Matcha',350,{g:'tall',l:[C.straw,C.milk,C.matcha],ice:1,straw:1}],
+['Matcha Latte','Blueberry Matcha',350,{g:'tall',l:[C.blue,C.milk,C.matcha],ice:1,straw:1}],
+['Coconut','Cloud Coffee',350,{g:'tall',l:[C.coffee],top:'cloud',ice:1,c:C.coffee}],
+['Coconut','Cloud Matcha',350,{g:'tall',l:[C.matcha],top:'cloud',ice:1}],
+['Coconut','Cloud Strawberry',320,{g:'tall',l:[C.straw],top:'cloud',ice:1}]
+].map(([cat,n,p,v])=>({cat,n,p,v,c:v.c||v.l[v.l.length-1]}));
+const DESC={'Cloud Coffee':'Iced coffee under a thick, cold coconut cream cloud.','Mango Matcha':'Mango purée, cold milk and fresh whisked matcha, layered over ice.','Caramel Ice Latte':'Espresso, milk and house caramel over ice.'};
+const SHORT={Smoothie:'Smoothie',['Ice Tea']:'Ice Tea',Lemonade:'Lemonade'};
+const CATS=[...new Set(D.map(d=>d.cat))];
+let uid=0;
+const rs=n=>'Rs '+n;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function cup(v){
+  const id='g'+(++uid);let body='',clip='',top=0,bot=150;
+  if(v.g==='mug'){clip='M28 62h64v70q0 18-18 18H46q-18 0-18-18z';top=62}
+  else if(v.g==='cup'){clip='M26 72h68l-6 58q-2 18-20 18h-16q-18 0-20-18z';top=72}
+  else if(v.g==='jar'){clip='M32 46h56v92q0 12-12 12H44q-12 0-12-12z';top=46}
+  else{clip='M30 34h60l-7 108q-1 8-9 8H46q-8 0-9-8z';top=34}
+  const fill=top+(v.g==='mug'||v.g==='cup'?6:14),h=bot-fill,n=v.l.length;
+  let layers=v.l.map((c,i)=>{const y=fill+h*i/n;return `<rect x="0" y="${(bot-(y-fill)-h/n).toFixed(1)}" width="120" height="${(h/n+1).toFixed(1)}" fill="${c}"/>`}).join('');
+  layers=`<rect x="0" y="${fill}" width="120" height="${h}" fill="${v.l[n-1]}"/>`+v.l.map((c,i)=>`<rect x="0" y="${(bot-h*(i+1)/n).toFixed(1)}" width="120" height="${(h/n+.6).toFixed(1)}" fill="${c}"/>`).join('');
+  let ice='';if(v.ice)ice=[[42,fill+8,-12],[64,fill+18,10],[50,fill+34,6]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="18" height="16" rx="4" fill="#fff" opacity=".45" transform="rotate(${r} ${x+9} ${y+8})"/>`).join('');
+  let topper='';
+  if(v.top==='foam')topper=`<ellipse cx="60" cy="${fill+2}" rx="34" ry="6" fill="#f6ecdc"/><path d="M50 ${fill+1}q10-5 20 0q-10 4-20 0" fill="${v.l[0]}" opacity=".5"/>`;
+  if(v.top==='whip')topper=`<path d="M34 ${top+2}q4-16 14-12q4-12 14-6q10-8 16 4q12 0 8 14z" fill="#fbf4e8"/><path d="M46 ${top-6}q8 6 26-2" stroke="${C.mocha}" stroke-width="2.5" fill="none"/>`;
+  if(v.top==='cloud')topper=`<rect x="0" y="${top}" width="120" height="40" fill="#fbf7ef"/><path d="M0 ${top+40}q10 6 20 0t20 0t20 0t20 0t20 0t20 0v-4H0z" fill="#fbf7ef"/>`;
+  const hand=v.g==='mug'?`<path d="M92 78h8q12 0 12 16t-12 16h-8" stroke="#e8dcc8" stroke-width="8" fill="none"/>`:'';
+  const saucer=v.g==='cup'?`<ellipse cx="60" cy="152" rx="46" ry="7" fill="#e8dcc8"/><path d="M93 86q14 0 12 14t-15 14" stroke="#e8dcc8" stroke-width="6" fill="none"/>`:'';
+  const steam=v.hot?`<g class="steam" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path d="M50 ${top-10}q-6-8 0-16t0-16"/><path d="M68 ${top-12}q-6-8 0-16t0-16"/></g>`:'';
+  const straw=v.straw?`<path d="M70 ${top+30}L84 ${top-26}" stroke="${v.top==='cloud'?C.caramel:'#2f6b50'}" stroke-width="5" stroke-linecap="round"/>`:'';
+  const fruit=v.fruit?`<g transform="translate(${v.g==='tall'?84:84} ${top+2})"><circle r="13" fill="${v.fruit}"/><circle r="9" fill="#fff" opacity=".35"/><path d="M-9 0h18M0-9v18" stroke="#fff" opacity=".5"/></g>`:'';
+  const glass=v.g==='mug'||v.g==='cup'?'#efe4d0':'#ffffff';
+  const walls=v.g==='mug'||v.g==='cup'?`<path d="${clip}" fill="${glass}"/><rect x="0" y="0" width="120" height="${fill}" fill="${glass}" clip-path="url(#${id})"/>`:'';
+  const cupBody=v.g==='mug'||v.g==='cup'
+    ?`<path d="${clip}" fill="#efe4d0"/><ellipse cx="60" cy="${top+1}" rx="${v.g==='mug'?32:34}" ry="6" fill="${v.l[n-1]}"/>${topper}<path d="${clip}" fill="none" stroke="#d6c7ad" stroke-width="2"/><path d="M36 ${top+14}v50" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/>`
+    :`<clipPath id="${id}"><path d="${clip}"/></clipPath><path d="${clip}" fill="#ffffff" opacity=".35"/><g clip-path="url(#${id})">${layers}${ice}${topper}<rect x="34" y="${top}" width="7" height="120" fill="#fff" opacity=".35"/></g><path d="${clip}" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 -10 120 172" aria-hidden="true"><ellipse cx="60" cy="155" rx="40" ry="6" fill="#000" opacity=".12"/>${saucer}${hand}${steam}${straw}${cupBody}${fruit}</svg>`;
+}
+const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+
+/* favourites */
+const favs=['Cloud Coffee','Mango Matcha','Caramel Ice Latte'].map(n=>D.find(d=>d.n===n));
+const descOf=d=>{const r=REC[RK(d)];const n=[...new Set(((r&&r.ingredients)||[]).map(x=>(x.name||'').trim()).filter(Boolean))];if(!n.length)return '';const l=n.map((x,i)=>i?x.charAt(0).toLowerCase()+x.slice(1):x);return (l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0])+'.'};
+const renderFavs=()=>document.getElementById('favlist').innerHTML=favs.map(d=>`<article class="fav" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b"><div class="row"><h3>${esc(d.n)}</h3><span class="price">${rs(d.p)}</span></div><p class="muted">${esc(descOf(d)||DESC[d.n])}</p><span class="tag">${esc(d.cat)}</span></div></article>`).join('');
+
+/* menu board */
+const renderBoard=()=>document.getElementById('board').innerHTML=CATS.map(cat=>{
+  const it=D.filter(d=>d.cat===cat),same=it.every(d=>d.p===it[0].p)&&it.length>1;
+  return `<div class="cat"><h3>${esc(cat)}${same?`<small>${rs(it[0].p)} each</small>`:''}</h3>${it.map(d=>{
+    const nm=SHORT[cat]&&cat!=='Honey Hot Lemon'?d.n.replace(' '+cat,''):d.n;
+    const ds=descOf(d);return `<div class="item"><span>${esc(nm)}</span><span></span><b>${rs(d.p)}</b></div>${ds?`<p class="idesc">${esc(ds)}</p>`:''}`}).join('')}</div>`}).join('');
+
+/* hero scene */
+{
+  const s=document.getElementById('scene');
+  const pos=[[310,0.95],[600,1.25],[890,0.95]];
+  s.innerHTML=`<defs><linearGradient id="ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8873a"/><stop offset="1" stop-color="#8f5a24"/></linearGradient></defs>
+  <circle cx="600" cy="250" r="190" fill="#2f6b50" opacity=".55"/><circle cx="600" cy="250" r="130" fill="#3a7a5b" opacity=".45"/>
+  <rect x="-50" y="360" width="1300" height="80" fill="url(#ctr)"/><rect x="-50" y="356" width="1300" height="8" fill="#e0a660"/>
+  ${favs.map((d,i)=>{const [x,k]=pos[i];const w=120*k*1.55,h=172*k*1.55;return `<g transform="translate(${x-w/2} ${362-h+8*k}) scale(${k*1.55})">${inner(cup(d.v))}</g>`}).join('')}
+  <g fill="#f3c487" opacity=".9"><ellipse cx="180" cy="372" rx="12" ry="8" transform="rotate(20 180 372)"/><ellipse cx="200" cy="378" rx="12" ry="8" transform="rotate(-30 200 378)"/><ellipse cx="1020" cy="374" rx="12" ry="8" transform="rotate(10 1020 374)"/></g>`;
+}
+/* hanging ivy */
+{
+  let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+  const v=document.getElementById('vine');let o='<path d="M0 10Q300 40 600 14T1200 18" stroke="#4f8f5f" stroke-width="3" fill="none"/>';
+  for(let i=0;i<46;i++){const x=i*27+r()*10,y=16+Math.sin(i)*8+r()*30,a=r()*80-40,sz=8+r()*7;o+=`<path d="M0 0q${sz} -${sz} ${sz*2} 0q-${sz} ${sz} -${sz*2} 0z" fill="${r()>.5?'#4f8f5f':'#6aa775'}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(90+a).toFixed(0)})"/>`}
+  v.innerHTML=o;
+}
+/* cafe illustration */
+{
+  const s=document.getElementById('cafe');const sm=['Americano','Iced Matcha','Strawberry Smoothie','Peach Ice Tea','Mango Lemonade'].map(n=>D.find(d=>d.n===n));
+  s.innerHTML=`<rect width="600" height="340" fill="#1f4d3a"/><rect x="40" y="24" width="250" height="140" rx="8" fill="#14382a" stroke="#c8873a" stroke-width="6"/>
+  <text x="62" y="62" fill="#f7f1e5" font-family="Fraunces,serif" font-size="26">Jikmis Cafe</text>
+  ${['Coffee','Smoothie','Matcha Latte','Coconut'].map((t,i)=>`<text x="62" y="${90+i*18}" fill="#e9c08f" font-family="Inter,sans-serif" font-size="13">${t}</text><line x1="160" y1="${86+i*18}" x2="268" y2="${86+i*18}" stroke="#f7f1e5" stroke-opacity=".3" stroke-dasharray="2 4"/>`).join('')}
+  <rect x="330" y="30" width="230" height="170" rx="6" fill="#f3c487" opacity=".25"/><path d="M445 30v170M330 115h230" stroke="#1f4d3a" stroke-width="6"/>
+  <rect x="0" y="262" width="600" height="80" fill="#b8732c"/><rect x="0" y="256" width="600" height="10" fill="#e0a660"/>
+  ${sm.map((d,i)=>`<g transform="translate(${30+i*112} ${146}) scale(.72)">${inner(cup(d.v))}</g>`).join('')}`;
+}
+
+/* recipes */
+let cat='All';
+document.getElementById('tools').insertAdjacentHTML('beforeend',['All',...CATS].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c==='All'}">${esc(c)}</button>`).join(''));
+const grid=document.getElementById('rgrid');
+const RK=d=>d.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const REC={};let PW='',staff=false;
+const api=async(url,opt={})=>{const r=await fetch(url,{...opt,headers:{'content-type':'application/json',...(PW?{'x-admin-password':PW}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||('HTTP '+r.status)),{status:r.status});return j};
+const filled=r=>r&&(r.serving||r.prep||(r.ingredients||[]).length||(r.steps||[]).length||r.notes);
+const cardBody=(d,i)=>{const r=REC[RK(d)]||{};const ing=(r.ingredients||[]).filter(x=>x.name);const st=(r.steps||[]).filter(Boolean);
+  return `<div class="row"><h3>${esc(d.n)}</h3><span class="price">${rs(d.p)}</span></div><span class="tag">${esc(d.cat)}</span>
+  <div class="meta"><span class="${r.serving?'':'todo'}">${r.serving?esc(r.serving):'Serving size to add'}</span><span class="${r.prep?'':'todo'}">${r.prep?esc(r.prep):'Prep time to add'}</span></div>
+  <p class="rdesc${descOf(d)?'':' none'}">${descOf(d)?esc(descOf(d)):(staff?'No recipe yet. Add the ingredients and this description fills in by itself.':'Description coming soon.')}</p>
+  <div class="row">${staff?`<button class="ebtn" data-e="${i}">${filled(r)?'Edit recipe':'Add recipe'}</button>`:''}${staff&&r.by?`<span class="tag">by ${esc(r.by)}</span>`:''}</div>`};
+grid.innerHTML=D.map((d,i)=>`<article class="rc" data-i="${i}" style="--c:${d.c}"><div class="art">${cup(d.v)}</div><div class="b" id="cb${i}">${cardBody(d,i)}</div></article>`).join('');
+const redraw=()=>{renderFavs();renderBoard();D.forEach((d,i)=>{document.getElementById('cb'+i).innerHTML=cardBody(d,i)});
+  document.getElementById('done').textContent=staff?D.filter(d=>filled(REC[RK(d)])).length+' of '+D.length+' recipes written':D.length+' drinks'};
+/* editor */
+const ed=document.getElementById('ed'),rows=document.getElementById('ingrows');let cur=-1;
+const rowHtml=(x={})=>`<div class="irow"><input aria-label="Ingredient" placeholder="Ingredient" value="${esc(x.name||'')}"><input aria-label="Amount" placeholder="Amount" value="${esc(x.amount||'')}"><input aria-label="Unit" placeholder="Unit" value="${esc(x.unit||'')}"><button type="button" class="x" aria-label="Remove ingredient">×</button></div>`;
+const openEd=i=>{cur=i;const d=D[i],r=REC[RK(d)]||{};document.getElementById('edt').textContent=d.n;document.getElementById('eds').textContent=d.cat+' · '+rs(d.p);
+  document.getElementById('f-serving').value=r.serving||'';document.getElementById('f-prep').value=r.prep||'';
+  rows.innerHTML=((r.ingredients||[]).length?r.ingredients:[{},{},{}]).map(rowHtml).join('');
+  document.getElementById('f-steps').value=(r.steps||[]).join('\n');document.getElementById('f-notes').value=r.notes||'';
+  document.getElementById('f-by').value=r.by||(()=>{try{return localStorage.getItem('jikmis-by')||''}catch(e){return ''}})();
+  document.getElementById('edmsg').textContent='';ed.hidden=false;document.body.style.overflow='hidden';document.getElementById('f-serving').focus()};
+const closeEd=()=>{ed.hidden=true;document.body.style.overflow='';const b=document.querySelector(`[data-e="${cur}"]`);b&&b.focus()};
+grid.addEventListener('click',e=>{const b=e.target.closest('.ebtn');if(b)openEd(+b.dataset.e)});
+document.getElementById('addrow').addEventListener('click',()=>{rows.insertAdjacentHTML('beforeend',rowHtml());rows.lastElementChild.querySelector('input').focus()});
+rows.addEventListener('click',e=>{if(e.target.classList.contains('x'))e.target.parentElement.remove()});
+document.getElementById('edx').addEventListener('click',closeEd);document.getElementById('edc').addEventListener('click',closeEd);
+ed.addEventListener('click',e=>{if(e.target===ed)closeEd()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ed.hidden)closeEd()});
+document.getElementById('edf').addEventListener('submit',async e=>{e.preventDefault();const d=D[cur],k=RK(d);
+  const r={serving:document.getElementById('f-serving').value.trim(),prep:document.getElementById('f-prep').value.trim(),
+    ingredients:[...rows.children].map(rw=>{const [a,b,c]=rw.querySelectorAll('input');return{name:a.value.trim(),amount:b.value.trim(),unit:c.value.trim()}}).filter(x=>x.name),
+    steps:document.getElementById('f-steps').value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean),
+    notes:document.getElementById('f-notes').value.trim(),by:document.getElementById('f-by').value.trim(),updated:new Date().toLocaleString()};
+  try{localStorage.setItem('jikmis-by',r.by)}catch(_){}
+  const msg=document.getElementById('edmsg');
+  msg.textContent='Saving…';try{await api('/api/recipes?id='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(r)})}catch(err){msg.textContent=err.status===401?'Signed out. Sign in again to save.':'Could not save: '+err.message;return}
+  REC[k]=r;redraw();closeEd();toast('Saved. The site shows it now.')});
+const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3500)};
+document.getElementById('copyall').addEventListener('click',async()=>{const txt=D.map(d=>{const r=REC[RK(d)]||{};return [d.n+' ('+d.cat+', '+rs(d.p)+')','Serving: '+(r.serving||'-'),'Prep time: '+(r.prep||'-'),'Ingredients:',...(r.ingredients||[]).map(x=>'- '+[x.amount,x.unit,x.name].filter(Boolean).join(' ')),'Steps:',...(r.steps||[]).map((x,i)=>(i+1)+'. '+x),r.notes?'Notes: '+r.notes:''].filter(Boolean).join('\n')}).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);toast('All recipes copied.')}catch(e){toast('Copy did not work in this browser.')}});
+redraw();
+const setStaff=on=>{staff=on;document.querySelectorAll('.staff').forEach(e=>e.hidden=!on);const b=document.getElementById('signin');b.textContent=on?'Sign out':'Staff sign in';document.getElementById('savemode').textContent=on?'Signed in as staff. Edits go live for everyone.':'';redraw()};
+const load=async()=>{try{const j=await api('/api/recipes'+(staff?'?full=1':''));for(const k in REC)delete REC[k];Object.assign(REC,j.recipes||{});redraw();return true}catch(e){if(e.status===401&&staff){PW='';try{sessionStorage.removeItem('jikmis-pw')}catch(_){}setStaff(false);return load()}document.getElementById('savemode').textContent='Could not load recipes right now.';return false}};
+const lg=document.getElementById('lg');
+const closeLg=()=>{lg.hidden=true;document.body.style.overflow=''};
+document.getElementById('signin').addEventListener('click',()=>{if(staff){PW='';try{sessionStorage.removeItem('jikmis-pw')}catch(_){}setStaff(false);load();return}document.getElementById('lgmsg').textContent='';lg.hidden=false;document.body.style.overflow='hidden';document.getElementById('f-pw').focus()});
+document.getElementById('lgx').addEventListener('click',closeLg);lg.addEventListener('click',e=>{if(e.target===lg)closeLg()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lg.hidden)closeLg()});
+document.getElementById('lgf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('lgmsg');m.textContent='Checking…';PW=document.getElementById('f-pw').value;
+  try{const j=await api('/api/recipes?full=1');for(const k in REC)delete REC[k];Object.assign(REC,j.recipes||{});try{sessionStorage.setItem('jikmis-pw',PW)}catch(_){}document.getElementById('f-pw').value='';closeLg();setStaff(true);toast('Signed in.')}
+  catch(err){PW='';m.textContent=err.status===401?'Wrong password.':'Could not sign in: '+err.message}});
+(async()=>{try{PW=sessionStorage.getItem('jikmis-pw')||''}catch(_){}if(PW){staff=true;setStaff(true)}await load()})();
+const apply=()=>{const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+  grid.querySelectorAll('.rc').forEach(el=>{const d=D[el.dataset.i];const ok=(cat==='All'||d.cat===cat)&&(!q||(d.n+' '+d.cat).toLowerCase().includes(q));el.hidden=!ok;if(ok)n++});
+  document.getElementById('empty').style.display=n?'none':'block'};
+document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+document.getElementById('q').addEventListener('input',apply);
+
+/* routing */
+const route=()=>{const h=location.hash.slice(1)||'home';const rec=h==='recipes';
+  document.getElementById('pg-home').hidden=rec;document.getElementById('pg-recipes').hidden=!rec;
+  document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  if(rec)scrollTo(0,0);else{const t=document.getElementById(h);if(t&&h!=='home')t.scrollIntoView();else scrollTo(0,0)}};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

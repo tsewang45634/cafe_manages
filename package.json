@@ -1,0 +1,6 @@
+{
+  "name": "jikmis-cafe",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
