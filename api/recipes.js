@@ -32,6 +32,11 @@ function isStaff(req) {
 }
 
 const str = (v, max = 200) => String(v ?? "").trim().slice(0, max);
+const CATS_ID = "_categories"; // one row holding the category list and its order
+const cleanCats = (b) => ({
+  cats: [...new Set((Array.isArray(b.cats) ? b.cats : []).map((c) => str(c, 40)).filter(Boolean))].slice(0, 60),
+  updated: new Date().toISOString(),
+});
 
 function cleanDish(d) {
   if (!d || typeof d !== "object") return undefined;
@@ -93,16 +98,20 @@ export default async function handler(req, res) {
       if (full && !isStaff(req)) return res.status(401).json({ error: "Wrong password" });
       const rows = (await sb("recipes?select=id,data")) || [];
       const recipes = {};
-      for (const row of rows) if (row && row.data) recipes[row.id] = full ? row.data : publicView(row.data);
+      for (const row of rows) {
+        if (!row || !row.data) continue;
+        if (row.id === CATS_ID) recipes[row.id] = { cats: row.data.cats || [] };
+        else recipes[row.id] = full ? row.data : publicView(row.data);
+      }
       return res.status(200).json({ recipes });
     }
 
     if (req.method === "PUT") {
       if (!isStaff(req)) return res.status(401).json({ error: "Wrong password" });
       const id = str(req.query.id, 80);
-      if (!/^[a-z0-9-]+$/.test(id)) return res.status(400).json({ error: "Bad recipe id" });
+      if (id !== CATS_ID && !/^[a-z0-9-]+$/.test(id)) return res.status(400).json({ error: "Bad recipe id" });
       const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
-      const recipe = clean(body);
+      const recipe = id === CATS_ID ? cleanCats(body) : clean(body);
       await sb("recipes?on_conflict=id", {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=minimal" },

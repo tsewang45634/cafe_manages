@@ -255,6 +255,18 @@ body.ordering{padding-bottom:84px}
 .inl input[type=checkbox]{width:20px;height:20px;accent-color:var(--ivy2)}
 .lctl select{min-height:40px}
 .btn.danger{border-color:#b3412a;color:#b3412a}
+.cmrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cmord{display:flex;flex-direction:column;gap:2px}
+.sm2{width:34px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sm2:disabled{opacity:.3}
+.edbox .cmname{flex:1;min-height:44px}
+.cmn{font-size:13px;color:var(--soft);white-space:nowrap}
+.cmdel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fbe9e3;color:#5a2414;border-radius:12px;padding:10px;margin:6px 0}
+.cmdel select{min-height:40px;border-radius:8px}
+.cmdel .btn{min-height:40px;padding:0 14px;font-size:14px}
+.btn.danger:not(.ghost){background:#b3412a;border-color:#b3412a;color:#fff}
+.cmadd{display:flex;gap:8px;margin-top:14px}
+.edbox .cmadd input{flex:1}
 [hidden]{display:none!important}
 @media(max-width:900px){.favs{grid-template-columns:minmax(0,1fr)}.fav{flex-direction:row}.fav .art{height:auto;width:40%;min-height:180px}.fav .art svg{height:160px}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero .top,.about{grid-template-columns:minmax(0,1fr)}}
@@ -327,7 +339,7 @@ body.ordering{padding-bottom:84px}
   </section>
   <section class="band">
     <div class="wrap">
-      <div class="rtools"><div><b id="done"></b><div id="savemode">Loading saved recipes…</div></div><div class="acts"><button class="btn staff" id="adddish" type="button" hidden>+ Add dish</button><button class="btn ghost staff" id="copyall" type="button" hidden>Copy all recipes</button><button class="btn ghost" id="signin" type="button">Staff sign in</button></div></div>
+      <div class="rtools"><div><b id="done"></b><div id="savemode">Loading saved recipes…</div></div><div class="acts"><button class="btn staff" id="adddish" type="button" hidden>+ Add dish</button><button class="btn ghost staff" id="catbtn" type="button" hidden>Categories</button><button class="btn ghost staff" id="copyall" type="button" hidden>Copy all recipes</button><button class="btn ghost" id="signin" type="button">Staff sign in</button></div></div>
       <input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks" enterkeyhint="search">
       <div class="tools" id="tools"></div>
       <div class="grid" id="rgrid"></div>
@@ -394,6 +406,15 @@ body.ordering{padding-bottom:84px}
     <p class="hint" style="margin:0 0 8px">Cold drinks first, hot drinks last, so the hot ones are still hot when you serve. Tick each cup when it's done.</p>
     <ol class="olist" id="olist"></ol>
     <div class="edact"><button type="button" class="btn ghost" id="osc">Close</button><button type="button" class="btn" id="osdone">Order done</button></div>
+  </div>
+</div>
+<div class="ov" id="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmt">
+  <div class="edbox">
+    <header><div><h3 id="cmt">Categories</h3><span class="tag">The menu shows them in this order</span></div><button type="button" class="x" id="cmx" aria-label="Close">×</button></header>
+    <div id="cmlist"></div>
+    <form id="cmadd" class="cmadd"><input id="cmnew" maxlength="40" placeholder="New category, e.g. Milk Tea" aria-label="New category name"><button class="btn" type="submit">Add</button></form>
+    <p class="hint" id="cmmsg" role="status"></p>
+    <div class="edact"><button type="button" class="btn" id="cmc">Done</button></div>
   </div>
 </div>
 <div id="toast" role="status" hidden></div>
@@ -500,7 +521,7 @@ const renderFavs=()=>document.getElementById('favlist').innerHTML=favNow().map(d
 
 /* menu board */
 const renderBoard=()=>document.getElementById('board').innerHTML=CATS.map(cat=>{
-  const it=D.filter(d=>d.cat===cat),same=it.every(d=>d.p===it[0].p)&&it.length>1;
+  const it=D.filter(d=>d.cat===cat);if(!it.length)return '';const same=it.every(d=>d.p===it[0].p)&&it.length>1;
   return `<div class="cat"><h3>${esc(cat)}${same?`<small>${rs(it[0].p)} each</small>`:''}</h3>${it.map(d=>{
     const nm=SHORT[cat]&&cat!=='Honey Hot Lemon'?d.n.replace(' '+cat,''):d.n;
     return `<div class="item"><span>${esc(nm)}</span><span></span><b>${rs(d.p)}</b></div>`}).join('')}</div>`}).join('');
@@ -535,7 +556,7 @@ const renderBoard=()=>document.getElementById('board').innerHTML=CATS.map(cat=>{
 
 /* recipes */
 let cat='All';
-const renderChips=()=>{if(cat!=='All'&&!CATS.includes(cat))cat='All';document.getElementById('tools').innerHTML=['All',...CATS].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')};
+const renderChips=()=>{if(cat!=='All'&&!CATS.includes(cat))cat='All';document.getElementById('tools').innerHTML=['All',...CATS.filter(c=>staff||D.some(d=>d.cat===c))].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')};
 const grid=document.getElementById('rgrid');
 const RK=d=>d.id;
 const REC={};let PW='',staff=false;
@@ -559,11 +580,11 @@ const mkDish=(id,o,base)=>{const v=base&&!o.look?base.v:lookV(o.look,(REC[id]||{
 const rebuildD=()=>{const keep=ordSeq.map(i=>[D[i]&&D[i].id,ORD[i]]);const out=[];
   for(const b of BASE){const o=(REC[b.id]||{}).dish;if(o&&o.hidden)continue;out.push(o?mkDish(b.id,o,b):b)}
   Object.entries(REC).filter(([k,r])=>r&&r.dish&&r.dish.custom&&!r.dish.hidden).sort((a,b)=>String(a[1].dish.created||'').localeCompare(String(b[1].dish.created||''))).forEach(([k,r])=>out.push(mkDish(k,r.dish,null)));
-  D=out;CATS=[...new Set(D.map(d=>d.cat))];
+  D=out;const stored=((REC._categories||{}).cats||[]).filter(Boolean);CATS=[...new Set([...stored,...D.map(d=>d.cat)])];D=CATS.flatMap(c=>D.filter(d=>d.cat===c));
   for(const k in ORD)delete ORD[k];ordSeq=[];keep.forEach(([id,q])=>{const j=D.findIndex(d=>d.id===id);if(j>=0&&q){ORD[j]=q;ordSeq.push(j)}})};
 const redraw=()=>{rebuildD();renderChips();renderGrid();renderFavs();renderBoard();apply();
-  const mn=D.length?Math.min(...D.map(d=>d.p).filter(x=>x>0)):0;document.getElementById('mcount').textContent=D.length+' drinks in '+CATS.length+' groups. All prices in Nepali rupees.';
-  document.getElementById('fcount').textContent=D.length;document.getElementById('gcount').textContent=CATS.length;document.getElementById('fmin').textContent=rs(mn);
+  const mn=D.length?Math.min(...D.map(d=>d.p).filter(x=>x>0)):0;const NG=CATS.filter(c=>D.some(d=>d.cat===c)).length;document.getElementById('mcount').textContent=D.length+' drinks in '+NG+' groups. All prices in Nepali rupees.';
+  document.getElementById('fcount').textContent=D.length;document.getElementById('gcount').textContent=NG;document.getElementById('fmin').textContent=rs(mn);
   ordUpdate();document.getElementById('done').textContent=staff?D.filter(d=>filled(REC[RK(d)])).length+' of '+D.length+' recipes written':D.length+' drinks'};
 /* editor */
 const ed=document.getElementById('ed'),rows=document.getElementById('ingrows');let cur=-1;
@@ -657,6 +678,36 @@ document.getElementById('edf').addEventListener('submit',async e=>{e.preventDefa
   msg.textContent='Saving…';try{await saveRec(k,r)}catch(err){msg.textContent=err.status===401?'Signed out. Sign in again to save.':'Could not save: '+err.message;return}
   closeEd();toast(isNew?nm+' added to the menu.':'Saved. The site shows it now.')});
 document.getElementById('adddish').addEventListener('click',()=>openEd('new'));
+/* categories */
+const cm=document.getElementById('cm'),cmmsg=document.getElementById('cmmsg');let cmDel=null;
+const dishWith=(d,ch)=>{const k=d.id,old=REC[k]||{},base=BASE.find(b=>b.id===k);const r={...old};
+  if(base){const o={name:d.n,cat:d.cat,price:d.p,...ch};if(o.name!==base.n||o.cat!==base.cat||o.price!==base.p)r.dish={name:o.name,cat:o.cat,price:o.price};else delete r.dish}
+  else r.dish={...(old.dish||{}),...ch};return r};
+const saveCats=async list=>{await saveRec('_categories',{cats:list})};
+const renderCm=()=>{document.getElementById('cmlist').innerHTML=CATS.map((c,i)=>{const n=D.filter(d=>d.cat===c).length;
+  const del=cmDel===c?`<div class="cmdel">${n?`Move its ${n} ${n===1?'dish':'dishes'} to <select id="cmto">${CATS.filter(x=>x!==c).map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:'Delete this empty category?'}
+    <button class="btn danger" type="button" data-cdo="${i}">${n?'Move and delete':'Delete'}</button><button class="btn ghost" type="button" data-cno="1">Keep</button></div>`:'';
+  return `<div class="cmrow"><div class="cmord"><button class="sm2" type="button" data-up="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button class="sm2" type="button" data-dn="${i}" aria-label="Move down" ${i<CATS.length-1?'':'disabled'}>↓</button></div>
+    <input class="cmname" data-ci="${i}" value="${esc(c)}" maxlength="40" aria-label="Category name"><span class="cmn">${n} ${n===1?'dish':'dishes'}</span>
+    <button class="x" type="button" data-cdel="${i}" aria-label="Delete category">🗑</button></div>${del}`}).join('')};
+const openCm=()=>{cmDel=null;cmmsg.textContent='';renderCm();cm.hidden=false;document.body.style.overflow='hidden'};
+const closeCm=()=>{cm.hidden=true;document.body.style.overflow=''};
+const cmBusy=async(t,fn)=>{cmmsg.textContent=t;try{await fn();cmmsg.textContent='Saved.'}catch(e){cmmsg.textContent='Could not save: '+e.message}renderCm()};
+document.getElementById('catbtn').addEventListener('click',openCm);
+document.getElementById('cmx').addEventListener('click',closeCm);document.getElementById('cmc').addEventListener('click',closeCm);
+cm.addEventListener('click',async e=>{if(e.target===cm)return closeCm();const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.up!==undefined||t.dataset.dn!==undefined){const i=+(t.dataset.up??t.dataset.dn),j=t.dataset.up!==undefined?i-1:i+1;const l=CATS.slice();[l[i],l[j]]=[l[j],l[i]];return cmBusy('Saving order…',()=>saveCats(l))}
+  if(t.dataset.cdel!==undefined){cmDel=CATS[+t.dataset.cdel];return renderCm()}
+  if(t.dataset.cno){cmDel=null;return renderCm()}
+  if(t.dataset.cdo!==undefined){const c=CATS[+t.dataset.cdo],to=document.getElementById('cmto')?.value;const ds=D.filter(d=>d.cat===c);cmDel=null;
+    return cmBusy('Deleting…',async()=>{for(const d of ds)await saveRec(d.id,dishWith(d,{cat:to}));await saveCats(CATS.filter(x=>x!==c))})}});
+cm.addEventListener('change',e=>{const inp=e.target.closest('.cmname');if(!inp)return;const old=CATS[+inp.dataset.ci],nw=inp.value.trim();
+  if(!nw||nw===old){inp.value=old;return}if(CATS.includes(nw)){cmmsg.textContent='There is already a category called '+nw+'.';inp.value=old;return}
+  const ds=D.filter(d=>d.cat===old);cmBusy('Renaming…',async()=>{for(const d of ds)await saveRec(d.id,dishWith(d,{cat:nw}));await saveCats(CATS.map(x=>x===old?nw:x))})});
+document.getElementById('cmadd').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('cmnew').value.trim();if(!v)return;
+  if(CATS.includes(v)){cmmsg.textContent='That category already exists.';return}document.getElementById('cmnew').value='';cmBusy('Adding…',()=>saveCats([...CATS,v]))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!cm.hidden)closeCm()});
+
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3500)};
 document.getElementById('copyall').addEventListener('click',async()=>{const txt=D.map(d=>{const r=REC[RK(d)]||{};return [d.n+' ('+d.cat+', '+rs(d.p)+')','Description: '+descOf(d),'Serving: '+(r.serving||'-'),'Prep time: '+(r.prep||'-'),'Ingredients:',...(r.ingredients||[]).map(x=>'- '+[x.amount,x.unit,x.name].filter(Boolean).join(' ')),'Steps:',...(r.steps||[]).map((x,i)=>(i+1)+'. '+x),r.notes?'Notes: '+r.notes:''].filter(Boolean).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(txt);toast('All recipes copied.')}catch(e){toast('Copy did not work in this browser.')}});
