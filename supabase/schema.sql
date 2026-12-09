@@ -7,3 +7,6 @@ create table if not exists public.recipes (
 
 -- Lock the table: only the website's server (using the secret key) can read or write it.
 alter table public.recipes enable row level security;
+
+-- Let the website's server key read and save recipes.
+grant select, insert, update on public.recipes to service_role;
